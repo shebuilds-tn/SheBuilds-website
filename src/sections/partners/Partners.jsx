@@ -8,19 +8,19 @@ import mastra from '../../assets/partners/mastra.png'
 import balsamiq from '../../assets/partners/balsamiq.png'
 import navan from '../../assets/partners/navan.png'
 import fossUnitedChennai from '../../assets/community/foss-united-chennai.png'
-import developerCommunity from '../../assets/community/chennai-dev-community.png'
-import codingCommunity from '../../assets/community/coding-community.png'
+import googleDeveloperGroupsChennai from '../../assets/community/google developer groups chennai.png'
+import codesapiens from '../../assets/community/Codesapiens.png'
 import elevenLabs from '../../assets/sponsors/elevenlabs.png'
 import happyFox from '../../assets/sponsors/happyfox.png'
-import sponsorMark from '../../assets/sponsors/sponsor-mark.png'
+import kanniniSoftwareSolutions from '../../assets/sponsors/KANNINI software solutions.png'
 import github from '../../assets/sponsors/github.png'
 import azureDeveloperCommunity from '../../assets/community/azure-developer-community.png'
 import friendsOfFigmaChennai from '../../assets/community/friends-of-figma-chennai.png'
-import communityPartnerD from '../../assets/community/community-partner-d.png'
+import digitalDreamersDen from '../../assets/community/digital -dreamers-den(D3).png'
 import notion from '../../assets/sponsors/notion.png'
 import ccl from '../../assets/sponsors/ccl.png'
 import zuntraDigital from '../../assets/sponsors/zuntra-digital.png'
-import kottraAi from '../../assets/sponsors/kottra-ai.png'
+import kottravai from '../../assets/sponsors/Kottravai.png'
 import mako from '../../assets/sponsors/mako.png'
 import xyzDomain from '../../assets/partners/xyz-domain.png'
 import interviewBuddy from '../../assets/partners/interview-buddy.png'
@@ -31,11 +31,11 @@ const communityPartners = [
   { name: 'Namma Flutter', logo: nammaFlutter },
   { name: 'Chennai ReactJS', logo: chennaiReactJs },
   { name: 'FOSS United Chennai', logo: fossUnitedChennai },
-  { name: 'Developer Community', logo: developerCommunity },
-  { name: 'Coding Community', logo: codingCommunity },
+  { name: 'Google Developer Groups Chennai', logo: googleDeveloperGroupsChennai },
+  { name: 'Codesapiens', logo: codesapiens },
   { name: 'Azure Developer Community', logo: azureDeveloperCommunity },
   { name: 'Friends of Figma Chennai', logo: friendsOfFigmaChennai },
-  { name: 'Developer Partner', logo: communityPartnerD },
+  { name: 'Digital Dreamers Den (D3)', logo: digitalDreamersDen },
 ]
 const partners = [
   { name: 'Wyntrix', logo: wyntrix },
@@ -48,12 +48,12 @@ const partners = [
 const sponsors = [
   { name: 'ElevenLabs', logo: elevenLabs },
   { name: 'HappyFox', logo: happyFox },
-  { name: 'Sponsor', logo: sponsorMark },
+  { name: 'KANNINI Software Solutions', logo: kanniniSoftwareSolutions },
   { name: 'GitHub', logo: github },
   { name: 'Notion', logo: notion },
   { name: 'CCCL', logo: ccl },
   { name: 'Zuntra Digital', logo: zuntraDigital },
-  { name: 'Kottra.ai', logo: kottraAi },
+  { name: 'Kottravai', logo: kottravai },
   { name: 'MAKO', logo: mako },
 ]
 
