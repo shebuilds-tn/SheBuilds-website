@@ -222,8 +222,21 @@
       "end": null,
       "venue": "Ideas2IT, Guindy, Chennai",
       "featured": false,
-      "image": "/events/security-decoded.jpg",
+      "image": "/events/shebuilds-nov-meetup.jpg",
       "registerUrl": "https://luma.com/dprjx6l1",
+      "postUrl": null
+    },
+    {
+      "title": "Reverse.Rebuilt.101",
+      "format": "Meetup",
+      "tags": ["community"],
+      "description": "A two-round reverse engineering challenge by SheBuilds Chennai, where participants explore, analyse, and recreate real-world digital products. Featuring online creative challenges and an offline website recreation round that pushes participants to build beyond the reference.",
+      "start": "2026-12-19",
+      "end": null,
+      "venue": "EmpowerED Careers, SaiPride, Ekkatuthangal, Chennai",
+      "featured": false,
+      "image": "/public/logo.png",
+      "registerUrl": "https://luma.com/amexk2q4?tk=ktc9H5",
       "postUrl": null
     },
     {
