@@ -1,0 +1,146 @@
+/* spacing and heading come from about__intro / about__heading, so only add what's specific */
+.letters { text-align: left; }.letters__sub { margin-top: .5rem; color: var(--color-muted); }
+.letters__prompt { margin-top: .5rem; color: var(--color-muted); }
+
+.letters__stage { margin: 2rem 0 1rem; width: 100%; max-width: none; min-height: 15rem; }
+.letters__actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 1rem; }
+
+.letters__row {
+  list-style: none; margin: 0; padding: 1rem 0 0; width: 100%;
+  display: flex; flex-wrap: nowrap; justify-content: flex-start; align-items: flex-start; gap: 2rem;
+}
+.letters__row > li { flex: 0 1 16rem; min-width: 0; }
+
+.letters__paper { margin: 0; } /* sits at the left, not centred */
+.letters__envelope {
+  display: flex; flex-direction: column; align-items: center; width: 100%;
+  background: none; border: 0; padding: 0; cursor: pointer; text-align: center;
+  transition: opacity 400ms;
+}
+.letters__envelope:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 8px; border-radius: 12px; }
+
+/* only the drawing rings; the text stays still */
+.letters__env {
+  position: relative; display: block; width: 100%; aspect-ratio: 3 / 2;
+  filter: drop-shadow(var(--shadow-brutal-sm));
+  transform-origin: 50% 50%;
+  animation: letters-ring 4s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 1.3s); /* tring... tring... tring */
+  transition: scale 150ms;
+}
+.letters__envelope:hover .letters__env,
+.letters__envelope:focus-visible .letters__env { animation-play-state: paused; scale: 1.05; }
+
+.letters__env-body, .letters__flap { position: absolute; left: 0; width: 100%; }
+.letters__env-body { top: 0; height: 100%; }
+.letters__flap { top: 0; height: 60%; z-index: 2; transform-origin: top center; transition: transform 600ms ease-in-out; }
+.letters__env-fill { fill: var(--color-surface); stroke: var(--color-ink); stroke-width: 3; }
+.letters__env-pocket { fill: var(--color-background); stroke: var(--color-ink); stroke-width: 3; stroke-linejoin: round; }
+.letters__env-line { stroke: var(--color-ink); stroke-width: 3; fill: none; }
+.letters__env-flap { fill: var(--color-surface); stroke: var(--color-ink); stroke-width: 3; stroke-linejoin: round; }
+
+/* Red wax seal */
+.letters__seal {
+  position: absolute; z-index: 3; left: 50%; top: 50%; translate: -50% -50%;
+  width: 2.75rem; aspect-ratio: 1; display: grid; place-items: center;
+  border-radius: 50%; border: 2.5px solid var(--color-ink);
+  background: var(--color-primary); color: var(--color-background);
+  font-family: var(--font-display); font-weight: 700; font-size: .8rem; letter-spacing: .05em;
+  box-shadow: var(--shadow-brutal-sm);
+}
+
+/* From: name and role under the envelope */
+.letters__from { margin-top: 1rem; display: flex; flex-direction: column; gap: .125rem; max-width: 100%; }
+.letters__from-name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; line-height: 1.25; color: var(--color-ink); }
+.letters__from-tag { font-weight: 400; font-size: .75rem; color: var(--color-muted); }
+.letters__from-role {
+  font-size: .8125rem; line-height: 1.3; color: var(--color-muted);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* Opening: this one swings its flap and pops its seal; the others fade away */
+.letters__envelope.is-opening .letters__env { animation: none; }
+.letters__envelope.is-opening .letters__flap { transform: rotateX(180deg); z-index: 0; }
+.letters__envelope.is-opening .letters__seal { animation: letters-pop 300ms ease-out forwards; }
+.letters__envelope.is-opening .letters__from { visibility: hidden; }
+.letters__envelope.is-leaving { opacity: 0; }
+.letters__envelope.is-leaving .letters__env { animation: none; }
+
+/* two quick rings, then a pause */
+@keyframes letters-ring {
+  0%, 14%, 20%, 34%, 100% { rotate: 0deg; translate: 0 0; }
+  2%  { rotate: -7deg; translate: -3px 0; }
+  4%  { rotate:  7deg; translate:  3px 0; }
+  6%  { rotate: -6deg; translate: -2px 0; }
+  8%  { rotate:  6deg; translate:  2px 0; }
+  10% { rotate: -4deg; translate: -1px 0; }
+  12% { rotate:  3deg; translate:  1px 0; }
+  22% { rotate: -7deg; translate: -3px 0; }
+  24% { rotate:  7deg; translate:  3px 0; }
+  26% { rotate: -6deg; translate: -2px 0; }
+  28% { rotate:  6deg; translate:  2px 0; }
+  30% { rotate: -4deg; translate: -1px 0; }
+  32% { rotate:  3deg; translate:  1px 0; }
+}
+@keyframes letters-pop { to { scale: 1.4; opacity: 0; } }
+
+/* ---------- Paper ---------- */
+.letters__paper {
+  width: 100%; max-width: 36rem; min-height: 20rem; margin: 0 auto; text-align: left; outline: none;
+  padding: 2rem; border: 2px solid var(--color-ink); border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-brutal); line-height: 2rem;
+  background-color: var(--color-surface);
+  background-image: repeating-linear-gradient(transparent, transparent 31px, color-mix(in srgb, var(--color-ink) 12%, transparent) 32px);
+  animation: letters-rise 600ms ease-out;
+}
+.letters__greeting, .letters__name { font-family: var(--font-display); font-size: 1.25rem; }
+.letters__closing { margin-top: 1rem; }
+.letters__role { font-size: .875rem; line-height: 1.25rem; color: var(--color-muted); }
+.letters__sample { margin-top: 1rem; font-size: .75rem; color: var(--color-muted); }
+@keyframes letters-rise { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: 0 0; } }
+
+/* ---------- Pill + footer (same look as the nav pills) ---------- */
+.letters__pill {
+  display: inline-block; margin-top: 1.5rem; padding: .5rem 1.25rem;
+  border: 2px solid var(--color-ink); border-radius: 9999px;
+  background: var(--color-surface); box-shadow: var(--shadow-brutal-sm); cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+.letters__pill:hover { background: color-mix(in srgb, var(--color-accent-alt) 20%, var(--color-surface)); }
+.letters__pill:active { transform: translate(2px, 2px); box-shadow: none; }
+.letters__pill:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+.letters__foot { margin-top: 2rem; font-size: .875rem; color: var(--color-muted); }
+.letters__foot a { color: var(--color-primary); text-decoration: underline; }
+
+/* ---------- Small screens ---------- */
+@media (width < 48rem) {
+  .letters { padding: 3rem 1.5rem; }
+  .letters__paper { padding: 1.5rem; }
+  /* three across is too tight on a phone, so wrap to a column */
+  .letters__row { flex-wrap: wrap; gap: 2rem; }
+  .letters__row > li { flex: 0 1 15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letters__env, .letters__paper { animation: none; }
+  .letters__flap, .letters__envelope { transition: none; }
+}
+
+
+
+/* about__intro p styles every paragraph in here, so these rules need extra specificity to win */
+.letters .letters__sub { max-width: none; margin: 0; font-size: 1rem; color: var(--color-muted); }
+.letters .letters__prompt { max-width: none; margin: 1.5rem 0 0; font-size: .9375rem; color: var(--color-muted); }
+.letters .letters__foot { max-width: none; margin: 2rem 0 0; font-size: .875rem; color: var(--color-muted); }
+
+/* Paper: every line is 2rem tall so the text sits on the ruled lines */
+.letters .letters__paper p {
+  max-width: none; margin: 0;
+  font-size: 1rem; line-height: 2rem; color: var(--color-ink);
+}
+.letters .letters__paper .letters__greeting,
+.letters .letters__paper .letters__name { font-family: var(--font-display); font-size: 1.25rem; }
+.letters .letters__paper .letters__text { margin-bottom: 2rem; }  /* one empty ruled line between paragraphs */
+.letters .letters__paper .letters__closing { margin-top: 0; }
+.letters .letters__paper .letters__role { font-size: .875rem; color: var(--color-muted); }
+.letters .letters__paper .letters__sample { margin-top: 1rem; font-size: .75rem; color: var(--color-muted); }
