@@ -8,7 +8,7 @@ import Events from '../sections/events/Events.jsx'
 import Blogs from '../sections/blogs/Blogs.jsx'
 import MerchSection from '../sections/merch/MerchSection.jsx'
 import usePageTitle from '../components/usePageTitle.js'
-import Letters from '../sections/community/Letters.jsx'
+import Letters from '../sections/letter-community/Letters.jsx'
 // The whole site: one scrolling page, sections in nav order.
 function Home() {
   usePageTitle(null) // just "SheBuilds Tamil Nadu"
