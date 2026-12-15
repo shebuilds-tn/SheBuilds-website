@@ -40,7 +40,7 @@ stops the build; a warning is only a reminder.
 | `format` | no | The kind of event: `Conference`, `Workshop`, `Hackathon`, `Speaker Night` or `Meetup`. Shown as a small label on the card, not a filter. |
 | `partners` | no* | A list of partner names, for example `["GDG Chennai"]`. *Required (at least one) when `tags` includes `collaborated`. |
 | `attendees` | no | A whole number without quotes, only if you know it. Otherwise `null`. |
-| `start` | no | `"2024-10"` (month only), `"2026-11-15"` (a day) or `"2026-11-15T10:00:00+05:30"` (day and time). Use the most exact one you know. `null` shows "TBA". |
+| `start` | no | `"2024-10"` (month only), `"2026-11-15"` (a day) or `"2026-11-15T10:00:00+05:30"` (day and time). Use the most exact one you know. `null` shows "TBA". Upcoming events with a day or a day and time also get **Add to calendar** buttons (Google Calendar and a `.ics` file); a month-only date does not, so give the exact day once you know it. |
 | `end` | no | Same forms as `start`, for events that run over more than one day. `null` if it's a single day or unknown. |
 | `venue` | no | Where it happens, for example `"Venue name, Chennai"`, or `null`. |
 | `featured` | no | `true` to show the FEATURED badge, otherwise `false`. |
