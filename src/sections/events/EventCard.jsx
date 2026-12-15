@@ -1,5 +1,7 @@
 import { eventLink, parseEventDate } from './eventDates.js'
 import { tagLabel } from './eventTags.js'
+import AddToCalendar from './AddToCalendar.jsx'
+import { canAddToCalendar } from './calendarLinks.js'
 import '../blogs/Blogs.css' // .blogs__media-pattern, the grid pattern blog cards use for a missing cover
 
 // The coral pill button (Register / View post)
@@ -47,6 +49,7 @@ export default function EventCard({ event }) {
   // Register / View post / no button at all, decided once in eventDates.js
   const link = eventLink(event)
   const shownTags = tags.slice(0, 3)
+  const hasActions = link !== null || canAddToCalendar(event)
 
   // Border, radius and shadow match .journey__card (Journey.css); overflow-hidden clips the image to the rounded top
   return (
@@ -87,9 +90,9 @@ export default function EventCard({ event }) {
 
         <p className="font-body text-sm text-muted max-sm:sr-only">{description}</p>
 
-        <hr className={`border-muted/30 max-sm:hidden ${link ? '' : 'mt-auto'}`} />
+        <hr className={`border-muted/30 max-sm:hidden ${hasActions ? '' : 'mt-auto'}`} />
 
-        <div className={`flex flex-col items-center gap-1.5 font-body text-sm text-muted text-center max-sm:text-xs ${link ? '' : 'max-sm:mt-auto'}`}>
+        <div className={`flex flex-col items-center gap-1.5 font-body text-sm text-muted text-center max-sm:text-xs ${hasActions ? '' : 'max-sm:mt-auto'}`}>
           <span className="inline-flex items-center gap-1.5">
             <svg {...iconProps}>
               <rect x="3" y="5" width="18" height="16" rx="2" />
@@ -112,13 +115,19 @@ export default function EventCard({ event }) {
         </div>
 
         {/* Only when there is somewhere to go: never a dead button. Without one, the date and venue
-            sit at the bottom of the card instead, so it stays balanced. */}
-        {link && (
-          <a href={link.href} target="_blank" rel="noopener noreferrer" className={VIEW_EVENT_CLASS}>
-            {link.label}
-            <span className="sr-only">: {title} (opens in a new tab)</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+            sit at the bottom of the card instead, so it stays balanced. Upcoming events also get
+            Add to calendar under Register. */}
+        {hasActions && (
+          <div className="mt-auto flex flex-col gap-2">
+            {link && (
+              <a href={link.href} target="_blank" rel="noopener noreferrer" className={VIEW_EVENT_CLASS}>
+                {link.label}
+                <span className="sr-only">: {title} (opens in a new tab)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            <AddToCalendar event={event} />
+          </div>
         )}
       </div>
     </article>
