@@ -3,7 +3,8 @@ export const sections = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About us' },
   { id: 'join', label: 'Join us' },
-  { id: 'events', label: 'Events' },
+  {id:  'letters', label: 'Letters'},
+  {id:  'events', label: 'Events'},
   { id: 'blogs', label: 'Blogs' },
   { id: 'merch', label: 'Merch', to: '/merch' },
 ]
