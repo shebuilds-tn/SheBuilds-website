@@ -2,18 +2,20 @@
    uses your design tokens, with fallbacks so it also renders on its own. */
 
 .puzzle {
-  --ink: var(--color-ink, #14100e);
-  --cream: var(--color-background, #f8f0e0);
+  --ink: var(--color-ink, #29212a);
+  --cream: var(--color-background, #fff0f5);
 
   list-style: none;
   margin: 0 auto;
-  padding: 80px 0 0; /* room for characters poking out above the top row */
+  padding: 80px 0 0;
+  /* room for characters poking out above the top row */
   /* Largest size of the whole puzzle. Set --puzzle-max on a parent (or on
      .puzzle) to change it. Text and shapes scale down with the puzzle. */
   max-width: min(100%, var(--puzzle-max, 620px));
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0; /* the seam between pieces is drawn inside each cell (see GAP in JoinPuzzle.jsx) */
+  gap: 0;
+  /* the seam between pieces is drawn inside each cell (see GAP in JoinPuzzle.jsx) */
 }
 
 .puzzle__item {
@@ -24,7 +26,8 @@
 .puzzle__piece {
   position: relative;
   aspect-ratio: 380 / 320;
-  container-type: inline-size; /* text sizes scale with the piece */
+  container-type: inline-size;
+  /* text sizes scale with the piece */
 }
 
 /* The piece outline */
@@ -33,7 +36,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible; /* knobs stick out past the piece box */
+  overflow: visible;
+  /* knobs stick out past the piece box */
 }
 
 .puzzle__shape path {
@@ -124,14 +128,15 @@
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: var(--ink);
-  color: var(--cream);
+  color: var(--color-surface, #ffffff);
   font-size: clamp(13px, 3.9cqw, 16px);
   font-weight: 700;
   text-decoration: none;
-  transition: transform 0.12s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .puzzle__cta:hover {
+  background: var(--color-primary, #c2185b);
   transform: translate(2px, 2px);
 }
 
@@ -192,12 +197,14 @@
    exactly as they are and the other pieces are untouched. (For a stronger lift
    add  transform: translate(-2px, -2px)  and make the shadow 4px.) */
 .puzzle__piece {
-  pointer-events: none; /* only the drawn shape and the text catch the pointer, */
+  pointer-events: none;
+  /* only the drawn shape and the text catch the pointer, */
 }
 
 .puzzle__shape path,
 .puzzle__body {
-  pointer-events: auto; /* so a neighbour's knob inside this cell doesn't lift this piece */
+  pointer-events: auto;
+  /* so a neighbour's knob inside this cell doesn't lift this piece */
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -226,9 +233,9 @@
   aspect-ratio: 1;
   border: 2px solid var(--ink);
   border-radius: 999px;
-  background: var(--cream);
+  background: var(--color-surface, #ffffff);
   box-shadow: 2px 2px 0 var(--ink);
-  color: var(--ink);
+  color: var(--color-primary, #c2185b);
   pointer-events: auto;
 }
 
@@ -237,10 +244,25 @@
   height: 55%;
 }
 
-.puzzle__item:nth-child(1) .puzzle__badge { left: 9%; bottom: 14%; }
-.puzzle__item:nth-child(2) .puzzle__badge { right: 9%; bottom: 14%; }
-.puzzle__item:nth-child(3) .puzzle__badge { left: 9%; top: 14%; }
-.puzzle__item:nth-child(4) .puzzle__badge { right: 9%; top: 14%; }
+.puzzle__item:nth-child(1) .puzzle__badge {
+  left: 9%;
+  bottom: 14%;
+}
+
+.puzzle__item:nth-child(2) .puzzle__badge {
+  right: 9%;
+  bottom: 14%;
+}
+
+.puzzle__item:nth-child(3) .puzzle__badge {
+  left: 9%;
+  top: 14%;
+}
+
+.puzzle__item:nth-child(4) .puzzle__badge {
+  right: 9%;
+  top: 14%;
+}
 
 /* A small puzzle has no room for them. 300px, not smaller: below it the text grows (see the
    @container rule above) and, measured, piece 1's button runs into its badge (e.g. by ~13px on
@@ -272,28 +294,63 @@
 /* Phones: a thinner outline (2px instead of 3px) to suit the smaller pieces, and a slight tilt
    per piece around its centre, smaller than desktop's because the seams are narrower */
 @media (max-width: 767px) {
-  .puzzle__shape path { stroke-width: 2; }
+  .puzzle__shape path {
+    stroke-width: 2;
+  }
 
-  .puzzle__item:nth-child(1) .puzzle__piece { transform: rotate(-1deg); }
-  .puzzle__item:nth-child(2) .puzzle__piece { transform: rotate(0.8deg); }
-  .puzzle__item:nth-child(3) .puzzle__piece { transform: rotate(0.7deg); }
-  .puzzle__item:nth-child(4) .puzzle__piece { transform: rotate(-0.8deg); }
+  .puzzle__item:nth-child(1) .puzzle__piece {
+    transform: rotate(-1deg);
+  }
+
+  .puzzle__item:nth-child(2) .puzzle__piece {
+    transform: rotate(0.8deg);
+  }
+
+  .puzzle__item:nth-child(3) .puzzle__piece {
+    transform: rotate(0.7deg);
+  }
+
+  .puzzle__item:nth-child(4) .puzzle__piece {
+    transform: rotate(-0.8deg);
+  }
 }
 
 /* Below 400px the seam is under 5px, so half the tilt keeps neighbouring outlines from touching
    (measured: at 320px the full tilt brings them to 2.7px apart, barely more than the 2px stroke) */
 @media (max-width: 399px) {
-  .puzzle__item:nth-child(1) .puzzle__piece { transform: rotate(-0.5deg); }
-  .puzzle__item:nth-child(2) .puzzle__piece { transform: rotate(0.4deg); }
-  .puzzle__item:nth-child(3) .puzzle__piece { transform: rotate(0.35deg); }
-  .puzzle__item:nth-child(4) .puzzle__piece { transform: rotate(-0.4deg); }
+  .puzzle__item:nth-child(1) .puzzle__piece {
+    transform: rotate(-0.5deg);
+  }
+
+  .puzzle__item:nth-child(2) .puzzle__piece {
+    transform: rotate(0.4deg);
+  }
+
+  .puzzle__item:nth-child(3) .puzzle__piece {
+    transform: rotate(0.35deg);
+  }
+
+  .puzzle__item:nth-child(4) .puzzle__piece {
+    transform: rotate(-0.4deg);
+  }
 }
 
 @media (min-width: 768px) {
-  .puzzle__item:nth-child(1) .puzzle__piece { rotate: -1.4deg; }
-  .puzzle__item:nth-child(2) .puzzle__piece { rotate: 1.1deg; }
-  .puzzle__item:nth-child(3) .puzzle__piece { rotate: 0.9deg; }
-  .puzzle__item:nth-child(4) .puzzle__piece { rotate: -1deg; }
+  .puzzle__item:nth-child(1) .puzzle__piece {
+    rotate: -1.4deg;
+  }
+
+  .puzzle__item:nth-child(2) .puzzle__piece {
+    rotate: 1.1deg;
+  }
+
+  .puzzle__item:nth-child(3) .puzzle__piece {
+    rotate: 0.9deg;
+  }
+
+  .puzzle__item:nth-child(4) .puzzle__piece {
+    rotate: -1deg;
+  }
 }
 
 /* Phones (below 768px): the pieces interlock with smaller knobs (COMPACT_PARAMS in

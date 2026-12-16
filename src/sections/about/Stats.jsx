@@ -4,12 +4,12 @@ import './Stats.css'
 
 // Official SheBuilds impact statistics.
 const STATS = [
-  { value: 10000, suffix: '+', label: 'Community Members', tone: 'coral' },
-  { value: 5, suffix: '', label: 'Regional Chapters', tone: 'teal' },
-  { value: 50000, suffix: '+', label: 'Challenge Participations', tone: 'yellow' },
-  { value: 45, suffix: '+', label: 'In-Person Meetups', tone: 'coral' },
-  { value: 500, suffix: '+', label: 'Projects Built', tone: 'teal' },
-  { value: 12, prefix: '₹', suffix: 'L', label: 'Grant Support', tone: 'yellow' },
+  { value: 10000, suffix: '+', label: 'Community Members', tone: 'green' },
+  { value: 5, suffix: '', label: 'Regional Chapters', tone: 'orange' },
+  { value: 50000, suffix: '+', label: 'Challenge Participations', tone: 'brown' },
+  { value: 45, suffix: '+', label: 'In-Person Meetups', tone: 'sky' },
+  { value: 500, suffix: '+', label: 'Projects Built', tone: 'plum' },
+  { value: 12, prefix: '₹', suffix: 'L', label: 'Grant Support', tone: 'orange' },
 ]
 
 const DURATION_MS = 1200

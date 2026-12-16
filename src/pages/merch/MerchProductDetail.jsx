@@ -197,21 +197,21 @@ function ProductDetailContent({ product, products }) {
 
     const selections = product.is_combo
       ? product.combo_items?.map((ci) => {
-          const variants = ci.product?.variants?.filter((v) => v.is_active !== false) || []
-          const selAttrs = comboSelections[ci.id] || {}
-          const selVariant =
-            variants.find((v) =>
-              Object.keys(selAttrs).every((k) => v.attributes?.[k] === selAttrs[k])
-            ) || variants[0]
-          return {
-            comboItemId: ci.id,
-            productId: ci.product_id,
-            productName: ci.product?.name || '',
-            variantId: selVariant?.id || null,
-            variantName: selVariant?.name || '',
-            variantAttributes: selAttrs,
-          }
-        })
+        const variants = ci.product?.variants?.filter((v) => v.is_active !== false) || []
+        const selAttrs = comboSelections[ci.id] || {}
+        const selVariant =
+          variants.find((v) =>
+            Object.keys(selAttrs).every((k) => v.attributes?.[k] === selAttrs[k])
+          ) || variants[0]
+        return {
+          comboItemId: ci.id,
+          productId: ci.product_id,
+          productName: ci.product?.name || '',
+          variantId: selVariant?.id || null,
+          variantName: selVariant?.name || '',
+          variantAttributes: selAttrs,
+        }
+      })
       : undefined
 
     addToCart({
@@ -302,11 +302,11 @@ function ProductDetailContent({ product, products }) {
             {product.is_combo && images.length >= 2 ? (
               <div className="absolute inset-0 bg-primary flex flex-col justify-between p-5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full border-2 border-ink bg-yellow px-3 py-1 font-body text-xs font-bold uppercase text-ink">
+                  <span className="rounded-full border-2 border-ink bg-accent px-3 py-1 font-body text-xs font-bold uppercase text-ink">
                     Bundle
                   </span>
                   {discountPct ? (
-                    <span className="rounded-full border-2 border-ink bg-green px-3 py-1 font-body text-xs font-bold text-ink">
+                    <span className="rounded-full border-2 border-ink bg-accent-alt px-3 py-1 font-body text-xs font-bold text-ink">
                       {discountPct}% OFF
                     </span>
                   ) : null}
@@ -344,7 +344,7 @@ function ProductDetailContent({ product, products }) {
             )}
 
             {discountPct && !product.is_combo && (
-              <span className="absolute top-3 left-3 rounded-full border-2 border-ink bg-green px-3 py-1 font-body text-xs font-bold text-ink shadow-brutal-sm">
+              <span className="absolute top-3 left-3 rounded-full border-2 border-ink bg-accent-alt px-3 py-1 font-body text-xs font-bold text-ink shadow-brutal-sm">
                 {discountPct}% OFF
               </span>
             )}
@@ -363,9 +363,8 @@ function ProductDetailContent({ product, products }) {
                   key={img.id || idx}
                   type="button"
                   onClick={() => setActiveImageIdx(idx)}
-                  className={`w-16 h-16 rounded-xl border-2 border-ink overflow-hidden shrink-0 ${
-                    idx === activeImageIdx ? 'ring-2 ring-primary shadow-brutal-sm' : 'opacity-70 hover:opacity-100'
-                  }`}
+                  className={`w-16 h-16 rounded-xl border-2 border-ink overflow-hidden shrink-0 ${idx === activeImageIdx ? 'ring-2 ring-primary shadow-brutal-sm' : 'opacity-70 hover:opacity-100'
+                    }`}
                 >
                   <MerchVisual
                     image={img}
@@ -418,13 +417,12 @@ function ProductDetailContent({ product, products }) {
           {/* Stock badge */}
           {selectedVariant && (
             <div
-              className={`inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3.5 py-1 font-body text-xs font-bold mb-6 ${
-                selectedVariant.stock > 0
-                  ? 'bg-green text-ink'
-                  : selectedVariant.allow_backorder
-                    ? 'bg-yellow text-ink'
-                    : 'bg-danger text-surface'
-              }`}
+              className={`inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3.5 py-1 font-body text-xs font-bold mb-6 ${selectedVariant.stock > 0
+                ? 'bg-green text-ink'
+                : selectedVariant.allow_backorder
+                  ? 'bg-yellow text-ink'
+                  : 'bg-danger text-surface'
+                }`}
             >
               {selectedVariant.stock > 0 ? (
                 <CheckCircleIcon className="w-3.5 h-3.5" />
@@ -455,14 +453,12 @@ function ProductDetailContent({ product, products }) {
                           title={val}
                           disabled={!anyInStock}
                           onClick={() => selectAttr(key, val)}
-                          className={`relative inline-flex items-center gap-2 rounded-full border-2 border-ink px-3.5 py-1.5 font-body text-sm font-bold shadow-brutal-sm transition ${
-                            !anyInStock ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'
-                          } ${isSelected ? 'bg-accent-alt text-ink' : 'bg-surface text-ink hover:bg-background'}`}
+                          className={`relative inline-flex items-center gap-2 rounded-full border-2 border-ink px-3.5 py-1.5 font-body text-sm font-bold shadow-brutal-sm transition ${!anyInStock ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'
+                            } ${isSelected ? 'bg-accent-alt text-ink' : 'bg-surface text-ink hover:bg-background'}`}
                         >
                           <span
-                            className={`w-4 h-4 rounded-full border-2 border-ink ${
-                              COLOR_SWATCH_CLASS[val.toLowerCase()] || 'bg-surface'
-                            }`}
+                            className={`w-4 h-4 rounded-full border-2 border-ink ${COLOR_SWATCH_CLASS[val.toLowerCase()] || 'bg-surface'
+                              }`}
                           />
                           {val}
                         </button>
@@ -541,9 +537,8 @@ function ProductDetailContent({ product, products }) {
                                 >
                                   {isColorKey(key) && (
                                     <span
-                                      className={`w-3.5 h-3.5 rounded-full border border-ink ${
-                                        COLOR_SWATCH_CLASS[val.toLowerCase()] || 'bg-surface'
-                                      }`}
+                                      className={`w-3.5 h-3.5 rounded-full border border-ink ${COLOR_SWATCH_CLASS[val.toLowerCase()] || 'bg-surface'
+                                        }`}
                                     />
                                   )}
                                   {val}

@@ -1,5 +1,3 @@
-import { Suspense } from 'react'
-import PageLoader from '../../components/PageLoader.jsx'
 import { Link, Outlet, useLocation } from 'react-router'
 import { ShoppingCartIcon } from '../../merch/MerchIcons.jsx'
 import { useMerch } from '../../merch/useMerch.js'
@@ -20,7 +18,7 @@ export default function MerchLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="merch-theme min-h-screen bg-background">
       <div className="border-y-2 border-ink bg-surface">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-3 md:px-12 max-sm:px-4">
           <div className="flex flex-wrap items-center gap-2">
@@ -28,9 +26,9 @@ export default function MerchLayout() {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`rounded-full border-2 border-ink px-4 py-1.5 font-body text-sm font-bold shadow-brutal-sm transition motion-reduce:transition-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none ${isActive(item)
-                    ? 'bg-accent-alt text-ink'
-                    : 'bg-background text-ink hover:bg-accent-alt/20'
+                className={`rounded-full border-2 border-ink px-4 py-1.5 font-body text-sm font-bold shadow-brutal-sm transition-all duration-200 ease-out motion-reduce:transition-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none ${isActive(item)
+                  ? 'bg-accent text-ink'
+                  : 'bg-background text-ink hover:bg-accent-alt hover:-translate-x-px hover:-translate-y-px'
                   }`}
               >
                 {item.label}
@@ -40,7 +38,7 @@ export default function MerchLayout() {
 
           <Link
             to="/merch/cart"
-            className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-accent px-4 py-1.5 font-body text-sm font-bold text-ink shadow-brutal-sm transition motion-reduce:transition-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-primary px-4 py-1.5 font-body text-sm font-bold text-surface shadow-brutal-sm transition-all duration-200 ease-out motion-reduce:transition-none hover:bg-ink hover:-translate-x-px hover:-translate-y-px active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
           >
             <ShoppingCartIcon className="w-4 h-4" />
             <span>Cart</span>
@@ -51,9 +49,7 @@ export default function MerchLayout() {
         </div>
       </div>
 
-      <Suspense fallback={<PageLoader />}>
-        <Outlet />
-      </Suspense>
+      <Outlet />
     </div>
   )
 }

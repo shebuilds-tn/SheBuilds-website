@@ -75,7 +75,7 @@ export default function AllEvents() {
     <section ref={pageRef} aria-labelledby="all-events-heading" className="events-page px-6 pt-8 pb-24 md:px-12 max-sm:px-4">
       <Link
         to={{ pathname: '/', hash: '#events' }}
-        className="inline-flex min-h-10 items-center gap-1.5 rounded-sm font-body font-bold text-ink no-underline underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className="inline-flex min-h-10 items-center gap-1.5 rounded-sm font-body font-bold text-ink no-underline underline-offset-4 transition-colors duration-200 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         <span aria-hidden="true">←</span> Back to events
       </Link>
@@ -94,10 +94,10 @@ export default function AllEvents() {
             type="button"
             aria-pressed={eventView === 'regular'}
             onClick={() => setEventView('regular')}
-            className={`rounded-full border-2 border-ink px-5 py-2 font-body font-bold transition-colors ${
+            className={`rounded-full border-2 border-ink px-5 py-2 font-body font-bold shadow-brutal-sm transition-all duration-200 ${
               eventView === 'regular'
-                ? 'bg-ink text-white'
-                : 'bg-surface text-ink hover:bg-ink/10'
+                ? 'bg-primary text-surface'
+                : 'bg-surface text-ink hover:bg-accent-alt'
             }`}
           >
             Regular Events
@@ -107,10 +107,10 @@ export default function AllEvents() {
             type="button"
             aria-pressed={eventView === 'collaborated'}
             onClick={() => setEventView('collaborated')}
-            className={`rounded-full border-2 border-ink px-5 py-2 font-body font-bold transition-colors ${
+            className={`rounded-full border-2 border-ink px-5 py-2 font-body font-bold shadow-brutal-sm transition-all duration-200 ${
               eventView === 'collaborated'
-                ? 'bg-ink text-white'
-                : 'bg-surface text-ink hover:bg-ink/10'
+                ? 'bg-primary text-surface'
+                : 'bg-surface text-ink hover:bg-accent-alt'
             }`}
           >
             Collaborated

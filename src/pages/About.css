@@ -1,9 +1,10 @@
 /* Root container for About page */
 .about {
-  --about-container: 1400px;
+  --about-container: 90rem;
 
-  /* Typography tokens (scoped only to About page) */
-  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  /* Typography tokens (scoped only to About section) */
+  --font-display: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
 /* ---------- Intro Section ---------- */
@@ -11,16 +12,20 @@
 .about__intro {
   max-width: var(--about-container);
   margin: 0 auto;
-  padding: 3rem 2rem 0;
+  padding: 3rem 3rem 0;
 }
 
 /* Headings (shared style with Journey) */
 .about__heading {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--color-primary);
+}
+
+.about .about__heading {
+  font-weight: 800;
 }
 
 /* Main heading */
@@ -29,24 +34,27 @@
   font-size: clamp(2rem, 4vw, 3rem); /* reduced slightly */
 }
 
-/* Paragraph text (FIXED — smaller & cleaner) */
+/* Paragraph text — semibold weight, Plus Jakarta Sans & dark ink for clear readability */
 .about__intro p {
   max-width: 65ch;
   margin: 0 0 0.75rem;
 
   font-family: var(--font-body);
-  font-size: clamp(0.9rem, 1.1vw, 1.05rem); /* reduced */
-  font-weight: 400; /* lighter */
-  line-height: 1.5;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.65;
 
   color: var(--color-ink);
 }
 
-/* ---------- Top row: intro text + character (About only) ----------
-   Below lg: text, then the character underneath (CharacterArt sets its own 24px/32px margins, so
-   no row gap here). lg and up: two columns in one row, centred; the character sits top-right.
-   The remaining ~5% between the columns is at least 48px at 1024px (min 32px required), and
-   Journey's own 3rem top padding keeps the timeline 48px below the row. */
+.about__intro p strong {
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+/* ---------- Top row: intro text + stats grid (About only) ----------
+   Below lg: text, then the stats underneath.
+   lg and up: two columns in one row, vertically centred beside each other. */
 .about__top {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -75,42 +83,112 @@
   min-width: 0;
 }
 
+.about__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  min-width: 0;
+  margin-top: 1.5rem;
+}
+
+.about__aside > .stats {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.about__banner {
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.9rem 1.5rem;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  box-shadow: var(--shadow-brutal);
+  color: var(--color-surface);
+  text-align: center;
+}
+
+.about__intro .about__banner-line {
+  margin: 0 0 0.2rem;
+  max-width: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--color-surface);
+}
+
+.about__intro .about__banner-sub {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-background);
+}
+
 @media (min-width: 64rem) {
   .about__top {
-    grid-template-columns: minmax(0, 55%) minmax(0, 40%);
-    justify-content: space-between; /* the remaining ~5% becomes the gap */
-    align-items: center;            /* character vertically centred beside the text */
+    grid-template-columns: minmax(0, 49%) minmax(0, 47%);
+    justify-content: space-between; /* the remaining ~4% becomes the gap */
+    align-items: center;            /* right column vertically centred beside the text */
   }
 
-  .about__top > .character-art {
+  .about__aside {
+    margin-top: 0;
     justify-self: end;
+    width: 100%;
   }
 }
 
-/* Below md: the character follows the intro with 16px above it (the last paragraph's margin
-   doesn't add to that), and nothing below it: Journey's 2rem top padding is the 32px before the
-   timeline. */
 @media (width < 48rem) {
   .about__text > p:last-child {
     margin-bottom: 0;
-  }
-  .about__top > .character-art {
-    margin: calc(var(--spacing) * 4) auto 0;
   }
 }
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 768px) {
+@media (width < 48rem) {
   .about__intro {
-    padding: 2rem 1rem 0;
+    padding: 2rem 1.5rem 0;
   }
 
   .about__heading {
     font-size: 1.8rem;
+    font-weight: 700;
+  }
+
+  .about .about__heading {
+    font-weight: 800;
   }
 
   .about__intro p {
-    font-size: 0.95rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.65;
+  }
+
+  .about__banner {
+    padding: 0.85rem 1.25rem;
+  }
+
+  .about__intro .about__banner-line {
+    font-size: 1.05rem;
+  }
+
+  .about__intro .about__banner-sub {
+    font-size: 0.9rem;
+  }
+}
+
+@media (width < 40rem) {
+  .about__intro {
+    padding: 2rem 1rem 0;
   }
 }

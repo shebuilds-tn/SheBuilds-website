@@ -12,7 +12,7 @@ const COLLECTIONS = [
     to: '/merch/products?category=tshirts',
     visualType: 'tee',
     color: 'Black',
-    badgeBg: 'bg-accent',
+    badgeBg: 'bg-primary text-surface',
   },
   {
     title: 'Hoodies',
@@ -21,7 +21,7 @@ const COLLECTIONS = [
     to: '/merch/products?category=hoodies',
     visualType: 'hoodie',
     color: 'Black',
-    badgeBg: 'bg-accent-alt',
+    badgeBg: 'bg-accent text-ink',
   },
   {
     title: 'Phone Stands',
@@ -30,7 +30,7 @@ const COLLECTIONS = [
     to: '/merch/products?category=phone-stands',
     visualType: 'stand',
     color: 'Purple',
-    badgeBg: 'bg-yellow',
+    badgeBg: 'bg-accent-alt text-ink',
   },
 ]
 
@@ -46,15 +46,15 @@ export default function MerchSection() {
   return (
     <section
       aria-labelledby="merch-heading"
-      className="flex items-center px-6 py-8 md:px-12 md:py-10 max-sm:px-4"
+      className="site-container flex items-center py-8 md:py-10"
     >
       <div
         data-reveal
-        className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-surface border-2 border-ink rounded-2xl shadow-brutal-lg p-6 md:p-10 lg:p-12"
+        className="merch-theme w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-surface border-2 border-ink rounded-2xl shadow-brutal-lg p-6 md:p-10 lg:p-12"
       >
         {/* Left Editorial Pitch */}
         <div className="lg:col-span-5 flex flex-col items-start gap-4">
-          <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-yellow px-3.5 py-1 font-body text-xs font-bold uppercase tracking-wider text-ink">
+          <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-accent-alt px-3.5 py-1 font-body text-xs font-bold uppercase tracking-wider text-ink">
             <TagIcon className="w-3.5 h-3.5" />
             Women in Tech Drop
           </span>
@@ -82,7 +82,7 @@ export default function MerchSection() {
               <Link
                 key={col.title}
                 to={col.to}
-                className="rounded-full border-2 border-ink bg-background px-3.5 py-1.5 font-body text-xs font-bold text-ink shadow-brutal-sm hover:bg-accent-alt/25 transition"
+                className="rounded-full border-2 border-ink bg-background px-3.5 py-1.5 font-body text-xs font-bold text-ink shadow-brutal-sm transition-all duration-200 ease-out hover:bg-accent-alt hover:-translate-x-px hover:-translate-y-px"
               >
                 {col.title}
               </Link>
@@ -124,7 +124,7 @@ export default function MerchSection() {
                     <p className="font-body text-xs text-muted truncate">{col.subtitle}</p>
                   </div>
                   <span
-                    className={`shrink-0 w-7 h-7 rounded-full border-2 border-ink ${col.badgeBg} flex items-center justify-center font-body text-xs font-bold text-ink`}
+                    className={`shrink-0 w-7 h-7 rounded-full border-2 border-ink ${col.badgeBg} flex items-center justify-center font-body text-xs font-bold transition-transform duration-200 group-hover:scale-105`}
                     aria-hidden="true"
                   >
                     →

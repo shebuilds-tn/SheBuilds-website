@@ -81,7 +81,7 @@ export default function MerchCart() {
                   </h2>
                   <p className="font-body text-sm text-muted">{item.variantName}</p>
                   {item.isCombo && (
-                    <span className="inline-block mt-1 rounded-full border border-ink bg-yellow px-2 py-0.5 font-body text-xs font-bold text-ink">
+                    <span className="inline-block mt-1 rounded-full border border-ink bg-accent px-2 py-0.5 font-body text-xs font-bold text-ink">
                       COMBO
                     </span>
                   )}
