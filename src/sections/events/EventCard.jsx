@@ -2,9 +2,9 @@ import { eventLink, parseEventDate } from './eventDates.js'
 import { tagLabel } from './eventTags.js'
 import '../blogs/Blogs.css' // .blogs__media-pattern, the grid pattern blog cards use for a missing cover
 
-// The coral pill button (Register / View post)
+// The deep pink pill button (Register / View post)
 const VIEW_EVENT_CLASS =
-  'mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-accent px-5 py-2.5 font-body font-bold text-ink shadow-brutal-sm transition motion-reduce:transition-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink max-sm:py-1.5 max-sm:text-sm'
+  'mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-primary px-5 py-2.5 font-body font-bold text-surface shadow-brutal-sm transition-all duration-200 ease-out motion-reduce:transition-none hover:bg-ink hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink max-sm:py-1.5 max-sm:text-sm'
 
 const MONTH_FMT = new Intl.DateTimeFormat('en-IN', { month: 'short', year: 'numeric', timeZone: 'UTC' })
 const DAY_FMT = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
@@ -54,7 +54,7 @@ export default function EventCard({ event }) {
       {/* Image area: the event's photo, or the same decorative grid pattern blog cards show
           without a cover (never any text) */}
       {/* Fixed-ratio box: the photo is absolutely positioned, so it can never change the box's height */}
-      <div className="relative aspect-5/2 w-full overflow-hidden border-b-2 border-ink bg-muted/30 max-sm:aspect-2/1">
+      <div className="relative aspect-5/2 w-full overflow-hidden border-b-2 border-ink bg-accent-alt max-sm:aspect-2/1">
         {image ? (
           <img src={image} alt="" className={`absolute inset-0 h-full w-full object-cover ${positionClass}`} />
         ) : (
@@ -73,7 +73,7 @@ export default function EventCard({ event }) {
         {(format || shownTags.length > 0) && (
           <div className="flex flex-wrap items-center gap-1.5 max-sm:hidden">
             {format && (
-              <span className="rounded-full border-2 border-ink bg-accent-alt px-2 py-0.5 font-body text-xs font-semibold text-ink">{format}</span>
+              <span className="rounded-full border-2 border-ink bg-accent px-2 py-0.5 font-body text-xs font-semibold text-ink">{format}</span>
             )}
             {shownTags.map((tag) => (
               <span key={tag} className="rounded-full border-2 border-ink bg-surface px-2 py-0.5 font-body text-xs font-semibold text-ink">
@@ -89,7 +89,7 @@ export default function EventCard({ event }) {
 
         <hr className={`border-muted/30 max-sm:hidden ${link ? '' : 'mt-auto'}`} />
 
-        <div className={`flex flex-col items-center gap-1.5 font-body text-sm text-muted text-center max-sm:text-xs ${link ? '' : 'max-sm:mt-auto'}`}>
+        <div className={`flex flex-col items-center gap-1.5 font-body text-sm text-muted max-sm:items-start max-sm:text-xs ${link ? '' : 'max-sm:mt-auto'}`}>
           <span className="inline-flex items-center gap-1.5">
             <svg {...iconProps}>
               <rect x="3" y="5" width="18" height="16" rx="2" />
@@ -97,15 +97,12 @@ export default function EventCard({ event }) {
             </svg>
             {formatStart(start)}
           </span>
-          {/* Inline icon inside a text-center span keeps wrapped lines centered with the pin instead of pinning left */}
-          <span className="max-w-full max-sm:line-clamp-2">
-            <span>
-              <svg {...iconProps} className={`${iconProps.className} mr-1.5 inline-block align-text-bottom`}>
-                <path d="M12 21s7-6.5 7-11.5a7 7 0 1 0-14 0C5 14.5 12 21 12 21Z" />
-                <circle cx="12" cy="9.5" r="2.5" />
-              </svg>
-              {venue ?? 'Venue TBA'}
-            </span>
+          <span className="inline-flex items-center gap-1.5 max-sm:max-w-full">
+            <svg {...iconProps}>
+              <path d="M12 21s7-6.5 7-11.5a7 7 0 1 0-14 0C5 14.5 12 21 12 21Z" />
+              <circle cx="12" cy="9.5" r="2.5" />
+            </svg>
+            <span className="max-sm:line-clamp-2">{venue ?? 'Venue TBA'}</span>
           </span>
           {/* Which chapter ran it, 640px and up only: the phone card doesn't change */}
           {locationLabel && <span className="text-xs text-muted max-sm:hidden">{locationLabel}</span>}

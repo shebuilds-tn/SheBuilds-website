@@ -3,10 +3,14 @@
    Colors come from the theme tokens in index.css (@theme), like Journey.css and About.css. */
 
 .tl {
-  --tl-date-w: 5.5rem;   /* date column */
-  --tl-rail-w: 2rem;     /* column the spine and markers sit in */
-  --tl-marker: 0.875rem; /* marker diameter */
-  --tl-card-x: calc(var(--tl-date-w) + var(--tl-rail-w)); /* where cards start */
+  --tl-date-w: 5.5rem;
+  /* date column */
+  --tl-rail-w: 2rem;
+  /* column the spine and markers sit in */
+  --tl-marker: 0.875rem;
+  /* marker diameter */
+  --tl-card-x: calc(var(--tl-date-w) + var(--tl-rail-w));
+  /* where cards start */
 
   position: relative;
   margin-top: 2rem;
@@ -24,7 +28,7 @@
   background: var(--color-ink);
 }
 
-.tl__group + .tl__group {
+.tl__group+.tl__group {
   margin-top: 2.5rem;
 }
 
@@ -94,7 +98,7 @@
 }
 
 .tl__item--upcoming .tl__marker {
-  background: var(--color-accent);
+  background: var(--color-pink);
 }
 
 /* ---------- Card ---------- */
@@ -141,8 +145,10 @@
   aspect-ratio: 2 / 1;
   object-fit: cover;
   border: 2px solid var(--color-ink);
-  border-radius: calc(var(--radius-md) - 2px); /* the card's inner radius */
-  background: var(--color-background); /* shown while it loads */
+  border-radius: calc(var(--radius-md) - 2px);
+  /* the card's inner radius */
+  background: var(--color-background);
+  /* shown while it loads */
 }
 
 /* Phones only (see the end): the date as a small line at the top of the card */
@@ -170,7 +176,7 @@
 }
 
 .tl__label {
-  background: var(--color-accent-alt);
+  background: var(--color-accent);
 }
 
 .tl__pill {
@@ -236,9 +242,11 @@
   color: var(--color-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
+  transition: color 200ms ease;
 }
 
 .tl__link:hover {
+  color: var(--color-primary);
   text-decoration-thickness: 2px;
 }
 
@@ -306,8 +314,10 @@
 /* ---------- Page chrome (AllEvents.jsx): sticky filter bar and year jump links ---------- */
 .events-page__bar {
   position: sticky;
-  top: var(--nav-height, 0px); /* measured by Navbar.jsx */
-  z-index: 40; /* under the navbar (z-50), over the timeline */
+  top: var(--nav-height, 0px);
+  /* measured by Navbar.jsx */
+  z-index: 40;
+  /* under the navbar (z-50), over the timeline */
   margin: 1rem 0 0;
   padding: 0.75rem 0;
   border-bottom: 2px solid var(--color-ink);
@@ -337,9 +347,11 @@
   color: var(--color-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
+  transition: color 200ms ease;
 }
 
 .events-page__year:hover {
+  color: var(--color-primary);
   text-decoration-thickness: 2px;
 }
 

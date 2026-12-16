@@ -5,6 +5,8 @@ date: 2026-12-12
 category: Engineering
 excerpt: AI can write every part of your project in minutes. The hard part is making the parts agree. What hackathon builds taught me about the step AI can't do for you.
 authorLink: https://github.com/navathara
+cover: every-piece-worked-the-whole-thing-didnt.webp
+coverAlt: Three interlocking browser, server, and AI puzzle blocks with sparks between them on a blush pink grid
 ---
 There is a particular kind of silence at a hackathon. The frontend loads. The backend responds. The AI model answers when you test it by itself. Every piece, on its own, works. Then you connect them, press the button, and nothing happens.
 

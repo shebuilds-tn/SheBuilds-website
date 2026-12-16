@@ -1,0 +1,78 @@
+SHEBUILDS TAMIL NADU — WEBSITE CHANGES & NEW FEATURES SUMMARY
+=============================================================
+
+1. COLOUR THEME & TYPOGRAPHY UPDATES
+------------------------------------
+- Replaced the original cream/red-teal palette with a cohesive pink base paired with light green, warm orange, sunny yellow, and sky blue accents in `src/index.css`:
+  * Page Canvas (`--color-background`): `#FFD8F0` (Lace pink)
+  * Card & Control Surface (`--color-surface`): `#FFCFF1` (Shampoo pink — no `#FFFFFF` card backgrounds outside Merch)
+  * Primary Brand (`--color-primary`): `#A94064` (Rouge pink; dark `#915F6D`)
+  * Deep Maroon Display Text (`--color-crimson`): `#8E1529` (used for Hero `SheBuilds` title and caption banner)
+  * Accent Tones: Light Green (`#A8E0A0`), Warm Orange (`#FFAD75`), Sunny Yellow (`#F7D560`), Sky Blue (`#8AD6F8`), Lavender Rose Pink (`#FBA0E3`), and Barbie Pink (`#E0218A`)
+- Scoped `.merch-theme` and `--color-merch-*` variables in `src/index.css` so the Merch section (`MerchSection.jsx`) and Merch storefront (`MerchLayout.jsx`, `MerchVisual.jsx`, `merchStyles.js`, `ProductCard.jsx`) retain their original cream, white, maroon, sage green, coral, and teal product styling.
+- Updated About section typography in `src/pages/About.css` and `src/main.jsx` to Plus Jakarta Sans Variable with higher-contrast dark ink (`#29212A`) and bolder weights (`600`/`700`/`800`).
+
+2. HERO SECTION (`src/sections/home/Hero.jsx`)
+----------------------------------------------
+- Added the two-line tagline below `SheBuilds TAMILNADU`:
+  "Where women build. Where ideas grow."
+  "A community where women in technology connect, learn, collaborate and grow together."
+- Replaced the static/character illustration with `hero_final.mp4` inside a responsive 16:9 framed container (`autoplay`, `muted`, `loop`, `playsInline`).
+- Added a transparent, text-fitted banner below the video displaying:
+  "A woman's journey changes through education, career, family and motherhood, but her dreams and ambitions never stop."
+- Styled Hero `SheBuilds` heading and caption banner text in deep maroon (`text-crimson`).
+
+3. ABOUT US, JOURNEY & COMMUNITY MOMENTS
+----------------------------------------
+- **About Us (`src/pages/About.jsx`, `src/pages/About.css`, `src/sections/about/Stats.jsx`)**:
+  * Placed the "Bridging Gaps, Breaking Barriers / Built by Her, Backed by Boldness" banner centered above the 6-card `Stats` grid on the right side of About Us.
+  * Styled the 6 stats blocks across green, orange, brown/yellow, sky blue, and pink tokens.
+- **Our Journey (`src/sections/about/Journey.jsx`, `Journey.css`)**:
+  * Removed "Read more" truncation so milestone card text fits inside each card container.
+  * Added an interactive click-to-open detail modal with keyboard `Escape` support, Previous/Next navigation, and reveal animations.
+- **Community Moments (`src/sections/about/Gallery.jsx`, `Gallery.css`)**:
+  * Added click-to-open full gallery grid modal and click-to-zoom lightbox view for individual event photos.
+
+4. JOIN US & CHAPTER PASS (`src/sections/joinus/`)
+--------------------------------------------------
+- Kept the 4-piece interlocking `JoinPuzzle` (`JoinUsContent.jsx`, `JoinPuzzle.css`) colored in light green, warm orange, sunny yellow, and sky blue.
+- Added an interactive **Chapter Pass** generator (`ChapterPass.jsx`, `ChapterPass.css`) next to the puzzle:
+  * Displays a flip-capable 2026 Chapter Pass preview card on the page without crowding the middle layout.
+  * Clicking the card opens a popup customizer modal (name input, Role selector, Builder Track selector, 3 card finishes: Rouge Fandango, Pink Pearl, Sunny Lotus), plus PNG pass download (`canvas`) and LinkedIn share flow.
+
+5. EVENTS & INTERACTIVE CALENDAR (`src/sections/events/`)
+---------------------------------------------------------
+- Simplified the home Events filter bar (`Events.jsx`) to 3 status filter pills: `Upcoming`, `Completed`, and `Collaborated` + `View all events`.
+- Added an interactive `EventsCalendar` widget (`EventsCalendar.jsx`, `EventsCalendar.css`) alongside the Events carousel, highlighting Completed (Sky Blue) and Upcoming (Rouge) event dates; clicking any marked date displays that day's event title, venue, and full description.
+- Aligned `EventCarousel.jsx` flush left with the `Events` heading and top-aligned with the calendar by placing navigation arrows and pagination dots cleanly below the carousel track.
+
+6. NEW SECTION: COMMUNITY VOICES (`src/sections/voices/CommunityVoices.jsx`, `src/data/communityVoices.js`)
+-----------------------------------------------------------------------------------------------------------
+- Added the **Community Voices** testimonial section right after Events on `src/pages/Home.jsx`.
+- Displays a bold Sunny Yellow text-fitted banner subtitle and 3 clickable LinkedIn testimonial cards (Keerthana K, Swetha Rajesh, Yamini Sivakumar) that open each attendee's original LinkedIn post in a new tab.
+- Added a **"Share your experience with us"** banner below the cards with:
+  * `Share on LinkedIn` link button
+  * `Send us your post` button redirecting directly to Gmail compose (`mail.google.com`) with recipient, subject, and body pre-filled.
+
+7. BLOGS (`src/sections/blogs/`)
+--------------------------------
+- Removed the search bar and category filter chips from the homepage `Blogs` section (keeping `/blogs/all` and individual post reading intact).
+- Added WebP blog cover artwork in `src/content/blogs/images/` for the articles.
+- Aligned `Blogs.css` carousel cards flush left with `Latest Articles` and the Blogs banner.
+
+8. MERCH STORE (`src/merch/`, `src/pages/merch/`, `src/sections/merch/`)
+-----------------------------------------------------------------------
+- Created a local fallback sample catalog (`src/merch/sampleCatalog.js`) wired into `src/merch/store.jsx` so the Merch showcase (`MerchSection.jsx`) and `/merch` store routes work locally even when `.env.local` Supabase credentials are not configured, with a preview banner in `MerchHome.jsx` and `MerchProducts.jsx`.
+- Added optimized product WebP assets in `src/assets/merch/` (`phone-stand.webp`, `cyber-builder-hoodie.webp`, `cyber-builder-tshirt.webp`) matching the 3 products (`SheBuilds Keychain Phone Stand`, `SheBuilds Cyber-Builder Hoodie`, `SheBuilds Cyber-Builder T-Shirt`).
+
+9. PARTNERS & SPONSORS (`src/sections/partners/`)
+-------------------------------------------------
+- Upgraded `Partners.jsx` and `Partners.css` so clicking any partner/sponsor group, marquee tile, or "View all" button opens a searchable/tabbed popup modal listing all Community Partners, Partners, and Sponsors (highlighting clicked items).
+
+10. FOOTER, COMMUNITY STICKY WALL & SITE-WIDE ALIGNMENT
+-------------------------------------------------------
+- Replaced the footer falling-blocks game (`BlockGame`) with an interactive **Community Sticky Wall** (`src/components/CommunityWall.jsx`, `CommunityWall.css`) split into two side-by-side panels:
+  * Left panel: Prompt banner ("What one message do you want to tell fellow women in this community?") + composer form (140-char message, optional name, 5 note colour choices: Light green, Warm orange, Sunny yellow, Sky blue, Pink).
+  * Right panel: Sticky-note grid persisted in browser `localStorage` (`shebuilds-community-wall-notes-v1`), removable user notes, and a `View wall (N)` full-board modal.
+- Restored **Follow Us** (`SocialLinks`) and **Contact Us** (`team@shebuildschennai.in`, `connect@shebuildschennai.in`, WhatsApp CTA) cards side by side beneath the Community Wall in `src/components/Footer.jsx`.
+- Standardized horizontal alignment across the entire site (`Navbar`, `Hero`, `About`, `Journey`, `Gallery`, `Join Us`, `Events`, `Community Voices`, `Blogs`, `Merch`, `Partners`, and `Footer`) using a shared `90rem` max-width rail with consistent `1rem` / `1.5rem` / `3rem` responsive side padding.

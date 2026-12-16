@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import { STORE_SETTINGS } from './storeConfig.js'
+import {
+  SAMPLE_CATEGORIES,
+  SAMPLE_DELIVERY_METHODS,
+  SAMPLE_PRODUCTS,
+} from './sampleCatalog.js'
 import { supabase } from './supabaseClient.js'
 import { MerchContext } from './useMerch.js'
 import { PINCODE_REGEX } from './utils.js'
@@ -61,6 +66,7 @@ export function MerchProvider({ children }) {
   const [storeDeliveryMethods, setStoreDeliveryMethods] = useState([])
   const [loadingCatalog, setLoadingCatalog] = useState(true)
   const [catalogError, setCatalogError] = useState('')
+  const [isSampleCatalog, setIsSampleCatalog] = useState(false)
   const [recentOrders, setRecentOrders] = useState([])
 
   // Private admin session & data from Supabase
@@ -77,37 +83,40 @@ export function MerchProvider({ children }) {
   useEffect(() => writeStorage(CART_STORAGE_KEY, cart), [cart])
   useEffect(() => writeStorage(RECENT_ORDER_IDS_KEY, recentOrderIds), [recentOrderIds])
 
-  const refreshCatalog = useCallback(async () => {
-    const res = await apiJson('/api/store/catalog')
-    if (res.success && res.data) {
+  const applyCatalogResponse = useCallback((res) => {
+    const hasLiveProducts = res.success && Array.isArray(res.data?.products) && res.data.products.length > 0
+    if (hasLiveProducts) {
       setStoreCategories(res.data.categories || [])
       setStoreProducts(res.data.products || [])
       setStoreDeliveryMethods(res.data.deliveryMethods || [])
       setCatalogError('')
+      setIsSampleCatalog(false)
     } else {
-      setCatalogError(res.error || 'Unable to load store catalog')
+      // Fall back to clearly labeled sample merch so the store works without live Supabase credentials
+      setStoreCategories(SAMPLE_CATEGORIES)
+      setStoreProducts(SAMPLE_PRODUCTS)
+      setStoreDeliveryMethods(SAMPLE_DELIVERY_METHODS)
+      setCatalogError(res.success ? '' : res.error || 'Unable to load live catalog')
+      setIsSampleCatalog(true)
     }
     setLoadingCatalog(false)
   }, [])
+
+  const refreshCatalog = useCallback(async () => {
+    const res = await apiJson('/api/store/catalog')
+    applyCatalogResponse(res)
+  }, [applyCatalogResponse])
 
   useEffect(() => {
     let active = true
     apiJson('/api/store/catalog').then((res) => {
       if (!active) return
-      if (res.success && res.data) {
-        setStoreCategories(res.data.categories || [])
-        setStoreProducts(res.data.products || [])
-        setStoreDeliveryMethods(res.data.deliveryMethods || [])
-        setCatalogError('')
-      } else {
-        setCatalogError(res.error || 'Unable to load store catalog')
-      }
-      setLoadingCatalog(false)
+      applyCatalogResponse(res)
     })
     return () => {
       active = false
     }
-  }, [])
+  }, [applyCatalogResponse])
 
   // Hydrate recent orders saved in this browser from Supabase
   useEffect(() => {
@@ -456,6 +465,7 @@ export function MerchProvider({ children }) {
     clearCart,
     loadingCatalog,
     catalogError,
+    isSampleCatalog,
     refreshCatalog,
     categories: adminLoggedIn ? adminCategories : storeCategories,
     products: storeProducts,

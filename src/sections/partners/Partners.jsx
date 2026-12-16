@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import './Partners.css'
 import codeOnJvmChennai from '../../assets/community/code-on-jvm-chennai.png'
 import aiGeeks from '../../assets/community/ai-geeks.png'
@@ -37,6 +38,7 @@ const communityPartners = [
   { name: 'Friends of Figma Chennai', logo: friendsOfFigmaChennai },
   { name: 'Digital Dreamers Den (D3)', logo: digitalDreamersDen },
 ]
+
 const partners = [
   { name: 'Wyntrix', logo: wyntrix },
   { name: 'Mastra', logo: mastra },
@@ -45,6 +47,7 @@ const partners = [
   { name: '.xyz', logo: xyzDomain },
   { name: 'Interview Buddy', logo: interviewBuddy },
 ]
+
 const sponsors = [
   { name: 'ElevenLabs', logo: elevenLabs },
   { name: 'HappyFox', logo: happyFox },
@@ -57,25 +60,55 @@ const sponsors = [
   { name: 'MAKO', logo: mako },
 ]
 
-function LogoBelt({ logos, direction }) {
+const GROUPS = [
+  {
+    id: 'community',
+    label: 'Community Partners',
+    headingId: 'community-partners-heading',
+    direction: 'forward',
+    items: communityPartners,
+  },
+  {
+    id: 'partners',
+    label: 'Partners',
+    headingId: 'partners-group-heading',
+    direction: 'reverse',
+    items: partners,
+  },
+  {
+    id: 'sponsors',
+    label: 'Sponsors',
+    headingId: 'sponsors-heading',
+    direction: 'forward',
+    items: sponsors,
+  },
+]
+
+const TOTAL_COUNT = GROUPS.reduce((sum, g) => sum + g.items.length, 0)
+
+function LogoBelt({ group, onSelect }) {
+  const renderItems = (duplicate = false) =>
+    group.items.map((item) => (
+      <button
+        key={item.name}
+        type="button"
+        tabIndex={duplicate ? -1 : undefined}
+        aria-label={duplicate ? undefined : `${item.name} — view all ${group.label.toLowerCase()}`}
+        aria-haspopup={duplicate ? undefined : 'dialog'}
+        onClick={(e) => onSelect(group.id, item.name, e.currentTarget)}
+        className="partners__logo-slot partners__logo-slot--partner partners__logo-btn"
+      >
+        <img src={item.logo} alt={duplicate ? '' : `${item.name} logo`} className="partners__logo" />
+        <span className="partners__name">{item.name}</span>
+      </button>
+    ))
+
   return (
     <div className="partners__belt" data-reveal>
-      <div className={`partners__track partners__track--${direction}`}>
-        <div className="partners__belt-group">
-          {logos.map((item) => (
-            <div className="partners__logo-slot partners__logo-slot--partner" key={item.name}>
-              <img src={item.logo} alt={`${item.name} logo`} className="partners__logo" />
-              <span className="partners__name">{item.name}</span>
-            </div>
-          ))}
-        </div>
+      <div className={`partners__track partners__track--${group.direction}`}>
+        <div className="partners__belt-group">{renderItems(false)}</div>
         <div className="partners__belt-group" aria-hidden="true">
-          {logos.map((item) => (
-            <div className="partners__logo-slot partners__logo-slot--partner" key={item.name}>
-              <img src={item.logo} alt="" className="partners__logo" />
-              <span className="partners__name">{item.name}</span>
-            </div>
-          ))}
+          {renderItems(true)}
         </div>
       </div>
     </div>
@@ -83,34 +116,170 @@ function LogoBelt({ logos, direction }) {
 }
 
 export default function Partners() {
+  // activeTab: null (closed) | 'all' | 'community' | 'partners' | 'sponsors'
+  const [activeTab, setActiveTab] = useState(null)
+  const [highlightedName, setHighlightedName] = useState(null)
+  const triggerRef = useRef(null)
+  const closeBtnRef = useRef(null)
+
+  const openModal = (tabId, itemName = null, el = null) => {
+    if (el) triggerRef.current = el
+    setHighlightedName(itemName)
+    setActiveTab(tabId)
+  }
+
+  const closeModal = () => {
+    setActiveTab(null)
+    setHighlightedName(null)
+    triggerRef.current?.focus()
+  }
+
+  useEffect(() => {
+    if (activeTab === null) return
+    closeBtnRef.current?.focus()
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        closeModal()
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [activeTab])
+
+  const visibleGroups = activeTab === 'all' ? GROUPS : GROUPS.filter((g) => g.id === activeTab)
+
   return (
     <section className="partners" aria-labelledby="partners-heading">
-      <h2 id="partners-heading" className="about__heading partners__heading" data-reveal>
-        Partners
-      </h2>
+      <div className="partners__head" data-reveal>
+        <h2 id="partners-heading" className="about__heading partners__heading">
+          Partners
+        </h2>
+        <button
+          type="button"
+          className="partners__view-all"
+          aria-haspopup="dialog"
+          onClick={(e) => openModal('all', null, e.currentTarget)}
+        >
+          View all ({TOTAL_COUNT}) <span aria-hidden="true">↗</span>
+        </button>
+      </div>
 
       <div className="partners__groups">
-        <section className="partners__group" aria-labelledby="community-partners-heading">
-          <h3 id="community-partners-heading" className="partners__group-heading" data-reveal>
-            Community Partners
-          </h3>
-          <LogoBelt logos={communityPartners} direction="forward" />
-        </section>
-
-        <section className="partners__group" aria-labelledby="partners-group-heading">
-          <h3 id="partners-group-heading" className="partners__group-heading" data-reveal>
-            Partners
-          </h3>
-          <LogoBelt logos={partners} direction="reverse" />
-        </section>
-
-        <section className="partners__group" aria-labelledby="sponsors-heading">
-          <h3 id="sponsors-heading" className="partners__group-heading" data-reveal>
-            Sponsors
-          </h3>
-          <LogoBelt logos={sponsors} direction="forward" />
-        </section>
+        {GROUPS.map((group) => (
+          <section key={group.id} className="partners__group" aria-labelledby={group.headingId}>
+            <div className="partners__group-head" data-reveal>
+              <h3 id={group.headingId} className="partners__group-heading">
+                {group.label}
+              </h3>
+              <button
+                type="button"
+                className="partners__group-btn"
+                aria-haspopup="dialog"
+                onClick={(e) => openModal(group.id, null, e.currentTarget)}
+              >
+                See all ({group.items.length}) <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <LogoBelt group={group} onSelect={openModal} />
+          </section>
+        ))}
       </div>
+
+      {activeTab !== null && (
+        <div
+          className="partners__modal-backdrop"
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeModal()
+          }}
+        >
+          <div
+            className="partners__modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="partners-modal-title"
+          >
+            <div className="partners__modal-header">
+              <div className="partners__modal-head-text">
+                <h4 id="partners-modal-title" className="partners__modal-title">
+                  Our Community Partners, Partners &amp; Sponsors
+                </h4>
+              </div>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                className="partners__modal-close"
+                aria-label="Close partners and sponsors dialog"
+                onClick={closeModal}
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="partners__modal-tabs" role="tablist" aria-label="Filter partner category">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'all'}
+                className={`partners__modal-tab${activeTab === 'all' ? ' is-active' : ''}`}
+                onClick={() => {
+                  setHighlightedName(null)
+                  setActiveTab('all')
+                }}
+              >
+                All ({TOTAL_COUNT})
+              </button>
+              {GROUPS.map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === g.id}
+                  className={`partners__modal-tab${activeTab === g.id ? ' is-active' : ''}`}
+                  onClick={() => {
+                    setHighlightedName(null)
+                    setActiveTab(g.id)
+                  }}
+                >
+                  {g.label} ({g.items.length})
+                </button>
+              ))}
+            </div>
+
+            <div className="partners__modal-body">
+              {visibleGroups.map((group) => (
+                <div key={group.id} className="partners__modal-section">
+                  <h5 className="partners__modal-section-title">
+                    {group.label} <span>({group.items.length})</span>
+                  </h5>
+                  <ul className="partners__modal-grid">
+                    {group.items.map((item) => {
+                      const isHighlighted = highlightedName === item.name
+                      return (
+                        <li
+                          key={item.name}
+                          className={`partners__modal-card${isHighlighted ? ' is-highlighted' : ''}`}
+                        >
+                          <img src={item.logo} alt={`${item.name} logo`} className="partners__modal-logo" />
+                          <span className="partners__modal-name">{item.name}</span>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

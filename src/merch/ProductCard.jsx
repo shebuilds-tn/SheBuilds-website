@@ -10,15 +10,15 @@ export function ProductCard({ product, isCombo = false }) {
 
   const comboItemImages = isCombo
     ? (product.combo_items || [])
-        .map((ci) => {
-          const v = ci.product?.variants?.find((x) => x.is_active) || ci.product?.variants?.[0]
-          return {
-            image: v?.images?.[0] || null,
-            name: ci.product?.name || '',
-            color: v?.attributes?.color || 'Maroon',
-          }
-        })
-        .filter((x) => x.name)
+      .map((ci) => {
+        const v = ci.product?.variants?.find((x) => x.is_active) || ci.product?.variants?.[0]
+        return {
+          image: v?.images?.[0] || null,
+          name: ci.product?.name || '',
+          color: v?.attributes?.color || 'Maroon',
+        }
+      })
+      .filter((x) => x.name)
     : []
 
   const lowestPrice = variants.length
@@ -47,11 +47,11 @@ export function ProductCard({ product, isCombo = false }) {
         {isCombo && comboItemImages.length >= 2 ? (
           <div className="absolute inset-0 bg-primary flex flex-col justify-between p-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="rounded-full border-2 border-ink bg-yellow px-2.5 py-0.5 font-body text-xs font-bold uppercase text-ink">
+              <span className="rounded-full border-2 border-ink bg-accent px-2.5 py-0.5 font-body text-xs font-bold uppercase text-ink">
                 Bundle
               </span>
               {discountPct ? (
-                <span className="rounded-full border-2 border-ink bg-green px-2.5 py-0.5 font-body text-xs font-bold text-ink">
+                <span className="rounded-full border-2 border-ink bg-accent-alt px-2.5 py-0.5 font-body text-xs font-bold text-ink">
                   {discountPct}% OFF
                 </span>
               ) : null}
@@ -112,9 +112,8 @@ export function ProductCard({ product, isCombo = false }) {
               <span
                 key={color}
                 title={color}
-                className={`w-4 h-4 rounded-full border-2 border-ink inline-block shrink-0 ${
-                  COLOR_SWATCH_CLASS[color.toLowerCase()] || 'bg-surface'
-                }`}
+                className={`w-4 h-4 rounded-full border-2 border-ink inline-block shrink-0 ${COLOR_SWATCH_CLASS[color.toLowerCase()] || 'bg-surface'
+                  }`}
               />
             ))}
             {uniqueColors.length > 6 && (

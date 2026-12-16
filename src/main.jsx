@@ -1,8 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
-// Space Grotesk, self-hosted (served from this site, no request to Google)
+// Space Grotesk & Plus Jakarta Sans, self-hosted (served from this site, no request to Google)
 import '@fontsource-variable/space-grotesk'
+import '@fontsource-variable/plus-jakarta-sans'
 import './index.css'
 import App from './App.jsx'
 

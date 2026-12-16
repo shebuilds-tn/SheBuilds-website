@@ -1,4 +1,3 @@
-
 /* The "contribute" box (ContributeBox.jsx) */
 .contribute-box {
   display: flex;
@@ -16,13 +15,13 @@
   box-sizing: border-box;
 }
 
-/* Teal theme */
+/* Pale pink variant */
 .contribute-box--teal {
   background: var(--color-accent-alt);
 }
 
 /* Desktop layout */
-@media (width >= 48rem) {
+@media (width >=48rem) {
   .contribute-box {
     flex-direction: row;
     align-items: center;

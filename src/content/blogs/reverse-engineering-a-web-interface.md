@@ -4,6 +4,8 @@ author: Deepshika Hemanth Kumar
 date: 2026-12-15
 category: Engineering
 excerpt: Explore how developers inspect website structure, analyse UI components and rebuild responsive interfaces using browser tools and frontend technologies.
+cover: reverse-engineering-a-web-interface.webp
+coverAlt: A browser wireframe inspected with a magnifying glass and wired to code and UI component cards on a pink grid
 ---
 
 # Reverse Engineering a Web Interface: Understanding Before Building

@@ -6,9 +6,9 @@ import { tagLabel } from './eventTags.js'
 import ContributeBox from '../../components/ContributeBox.jsx'
 import './EventsTimeline.css'
 
-// Existing coral pill button (same look as the event card's View Event button)
+// Deep pink pill button (same look as the event card's View Event button)
 const LINK_BUTTON_CLASS =
-  'inline-flex items-center gap-2 rounded-full border-2 border-ink bg-accent px-5 py-1.5 font-body text-sm font-bold text-ink shadow-brutal-sm transition motion-reduce:transition-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink'
+  'inline-flex items-center gap-2 rounded-full border-2 border-ink bg-primary px-5 py-1.5 font-body text-sm font-bold text-surface shadow-brutal-sm transition-all duration-200 ease-out motion-reduce:transition-none hover:bg-ink hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink'
 
 // The date as a <time> (or plain "TBA" when there is no start date)
 function EventDate({ event, className }) {

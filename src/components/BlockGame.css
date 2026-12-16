@@ -6,13 +6,13 @@
   --cell: min(30px, calc((100vw - 3rem - 24px - (var(--cols) - 1) * var(--gap)) / var(--cols)));
   --step: calc(var(--cell) + var(--gap));
 
-  /* Block palette (not theme tokens yet, so scoped here) */
-  --block-green: #aecc9d;
-  --block-coral: #fa7b6b;
-  --block-yellow: #f2bf5a;
-  --block-teal: #4fc4c0;
-  --block-lavender: #b9a6e0;
-  --block-orange: #f79a55;
+  /* Block palette (pink & white theme shades) */
+  --block-green: var(--color-accent-alt);
+  --block-coral: var(--color-pink);
+  --block-yellow: var(--color-surface);
+  --block-teal: var(--color-accent);
+  --block-lavender: var(--color-primary);
+  --block-orange: var(--color-ink);
 
   display: flex;
   flex-direction: column;

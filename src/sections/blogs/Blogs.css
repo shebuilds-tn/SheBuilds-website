@@ -1,13 +1,22 @@
-/* Blogs section: mirrors the Events cards (2px ink border, radius-md, brutal shadows, pill chips). */
+/* Blogs section: mirrors the Events cards and shares the same horizontal site rail. */
 .blogs {
-  padding: 4rem 1.5rem; /* Events uses py-24; trimmed so the section fits about one screen */
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: 3.5rem 1rem;
   color: var(--color-ink);
   font-family: var(--font-body);
 }
 
-@media (width >= 48rem) {
+@media (width >=40rem) {
   .blogs {
-    padding-inline: 3rem; /* md:px-12 */
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (width >=48rem) {
+  .blogs {
+    padding-inline: 3rem;
   }
 }
 
@@ -25,14 +34,14 @@
 
 /* ---------- Hero ---------- */
 .blogs__hero {
-  background: var(--color-accent);
+  background: var(--color-sky);
   border: 2px solid var(--color-ink);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-brutal);
   padding: 1rem 1.25rem;
 }
 
-@media (width >= 48rem) {
+@media (width >=48rem) {
   .blogs__hero {
     padding: 1.25rem 2rem;
   }
@@ -55,7 +64,7 @@
   height: 0.75rem;
   border: 2px solid var(--color-ink);
   border-radius: 9999px;
-  background: var(--color-background);
+  background: var(--color-pink);
 }
 
 .blogs__heading {
@@ -80,7 +89,7 @@
   min-width: 0;
 }
 
-@media (width >= 80rem) {
+@media (width >=80rem) {
   .blogs__toolbar {
     flex-direction: row;
     align-items: center;
@@ -129,11 +138,12 @@
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform 150ms, box-shadow 150ms, background-color 150ms;
+  transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
 }
 
 .blogs__pill:hover {
-  background: var(--color-background);
+  background: var(--color-accent-alt);
+  transform: translate(-1px, -1px);
 }
 
 .blogs__pill:active {
@@ -244,24 +254,24 @@
   display: none;
 }
 
-/* Mobile: one card plus a peek of the next. Padding (not gap) spaces slides; right padding leaves room for the shadow */
+/* Mobile: one card plus a peek of the next. Right padding spaces slides while keeping the first card flush left */
 .blogs__slide {
   display: flex;
   flex-shrink: 0;
   width: 85%;
-  padding: 0.125rem 0.75rem 0.5rem 0.25rem;
+  padding: 0.125rem 1rem 0.5rem 0;
   scroll-snap-align: start;
 }
 
-@media (width >= 48rem) {
+@media (width >=48rem) {
   .blogs__slide {
     width: 50%;
   }
 }
 
-@media (width >= 68.75rem) {
+@media (width >=68.75rem) {
   .blogs__slide {
-    width: min(33.333%, 21.5rem);
+    width: 33.333%;
   }
 }
 
@@ -279,7 +289,7 @@
   box-shadow: var(--shadow-brutal-sm);
   color: var(--color-ink);
   cursor: pointer;
-  transition: transform 150ms, box-shadow 150ms, background-color 150ms;
+  transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
 }
 
 .blogs__nav--prev {
@@ -292,7 +302,8 @@
 }
 
 .blogs__nav:hover {
-  background: var(--color-background);
+  background: var(--color-accent-alt);
+  transform: translate(-1px, -1px);
 }
 
 .blogs__nav:active {
@@ -322,33 +333,14 @@
   height: 1.5rem;
 }
 
-@media (width >= 48rem) {
-  .blogs__carousel {
-    flex-wrap: nowrap;
-    gap: 1rem;
-  }
-
-  .blogs__track {
-    order: 2;
-    flex: 1 1 0;
-  }
-
+@media (width >=48rem) {
   .blogs__nav {
-    width: 3.5rem;
-    height: 3.5rem;
-  }
-
-  .blogs__nav--prev {
-    order: 1;
-  }
-
-  .blogs__nav--next {
-    order: 3;
-    margin-left: 0;
+    width: 3rem;
+    height: 3rem;
   }
 }
 
-/* Article card: coral graph-paper header, cream body */
+/* Article card: soft pink graph-paper header, crisp white body */
 .blogs__card {
   display: flex;
   flex-direction: column;
@@ -356,17 +348,17 @@
   min-width: 0;
   border: 2px solid var(--color-ink);
   border-radius: var(--radius-md);
-  background: var(--color-background);
+  background: var(--color-surface);
   box-shadow: var(--shadow-brutal);
   color: var(--color-ink);
   text-decoration: none;
   overflow: hidden;
-  transition: transform 150ms, box-shadow 150ms;
+  transition: transform 200ms ease, box-shadow 200ms ease;
 }
 
 .blogs__card-media {
   position: relative;
-  height: 7.5rem;
+  height: 9.5rem;
   flex-shrink: 0;
   border-bottom: 2px solid var(--color-ink);
 }
@@ -508,7 +500,7 @@
   gap: 0.875rem;
 }
 
-@media (width >= 48rem) {
+@media (width >=48rem) {
   .blogs__hero {
     flex-direction: row;
     align-items: center;
@@ -521,11 +513,18 @@
   min-width: 0;
 }
 
-/* Black pill: the "Write for SheBuilds" call to action */
-.blogs__pill--ink,
-.blogs__pill--ink:hover {
+/* Dark pill: the "Write for SheBuilds" call to action */
+.blogs__pill--ink {
   gap: 0.375rem;
   background: var(--color-ink);
+  color: var(--color-surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.blogs__pill--ink:hover {
+  gap: 0.375rem;
+  background: var(--color-primary);
   color: var(--color-surface);
   font-weight: 600;
   text-decoration: none;
@@ -550,10 +549,15 @@ a.blogs__pill {
   color: var(--color-ink);
   font-weight: 700;
   text-underline-offset: 4px;
+  transition: color 200ms ease;
 }
 
 .blogs__text-link {
   text-decoration: underline;
+}
+
+.blogs__text-link:hover {
+  color: var(--color-primary);
 }
 
 .blogs__back {
@@ -561,6 +565,7 @@ a.blogs__pill {
 }
 
 .blogs__back:hover {
+  color: var(--color-primary);
   text-decoration: underline;
 }
 
@@ -576,22 +581,23 @@ a.blogs__pill {
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   margin: 0;
-  padding: 0 0.375rem 0.375rem 0; /* room for the hard shadow */
+  padding: 0 0.375rem 0.375rem 0;
+  /* room for the hard shadow */
   list-style: none;
 }
 
-.blogs__grid > li {
+.blogs__grid>li {
   display: flex;
   min-width: 0;
 }
 
-@media (width >= 48rem) {
+@media (width >=48rem) {
   .blogs__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (width >= 68.75rem) {
+@media (width >=68.75rem) {
   .blogs__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -610,7 +616,7 @@ a.blogs__pill {
   margin-top: 0.75rem;
 }
 
-@media (width >= 48rem) {
+@media (width >=48rem) {
   .blogs-page__head {
     flex-direction: row;
     align-items: flex-end;
@@ -714,7 +720,7 @@ a.blogs__pill {
   overflow-wrap: anywhere;
 }
 
-.blog-body > * {
+.blog-body>* {
   margin: 0 0 1.25rem;
 }
 
@@ -737,7 +743,7 @@ a.blogs__pill {
   list-style: disc;
 }
 
-.blog-body li + li {
+.blog-body li+li {
   margin-top: 0.375rem;
 }
 
@@ -747,10 +753,12 @@ a.blogs__pill {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 .blog-body__link:hover {
   background: var(--color-accent-alt);
+  color: var(--color-primary);
 }
 
 .blog-body__link:focus-visible {
@@ -771,6 +779,7 @@ a.blogs__pill {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .blogs__pill,
   .blogs__nav,
   .blogs__card,

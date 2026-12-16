@@ -2,8 +2,6 @@
 import Stats from '../sections/about/Stats.jsx'
 import Journey from '../sections/about/Journey.jsx'
 import Gallery from '../sections/about/Gallery.jsx'
-import CharacterLoop from '../components/CharacterLoop.jsx'
-import '../components/CharacterArt.css'
 import './About.css'
 
 export default function About() {
@@ -16,14 +14,6 @@ export default function About() {
           <h2 id="about-heading" className="about__heading" data-reveal>
             About us
           </h2>
-
-          <p data-reveal>
-            <strong>Bridging Gaps, Breaking Barriers</strong>
-          </p>
-
-          <p data-reveal>
-            <strong>Built by Her, Backed by Boldness</strong>
-          </p>
 
           <p data-reveal>
             SheBuilds is a movement to empower women in technology, innovation,
@@ -46,17 +36,15 @@ export default function About() {
             At our core, we believe that when women build, industries evolve,
             communities grow, and the future transforms.
           </p>
-
-          <Stats />
         </div>
 
-        {/* character-art keeps the slot's size and spacing; CharacterLoop fills it */}
-        <div className="character-art character-art--compact">
-          <CharacterLoop
-            still="/character/mentor-1100.webp"
-            video="/character/mentor-loop.webm"
-            alt="Illustration of a young woman presenting growth charts on a SheBuilds board"
-          />
+        <div className="about__aside">
+          <div className="about__banner" data-reveal>
+            <p className="about__banner-line">Bridging Gaps, Breaking Barriers</p>
+            <p className="about__banner-sub">Built by Her, Backed by Boldness</p>
+          </div>
+
+          <Stats />
         </div>
       </section>
 

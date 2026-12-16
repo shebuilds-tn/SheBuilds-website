@@ -61,6 +61,13 @@ export function isPastEvent(event, now = new Date()) {
   return now.getTime() >= last.until
 }
 
+// Shared filter predicate for the home Events section pills ('upcoming' | 'completed' | 'collaborated')
+export function matchesEventStatus(event, statusFilter, now = new Date()) {
+  if (statusFilter === 'completed') return isPastEvent(event, now)
+  if (statusFilter === 'collaborated') return Array.isArray(event.tags) && event.tags.includes('collaborated')
+  return !isPastEvent(event, now)
+}
+
 // The one button an event may have, or null (then no button at all, never a dead one):
 //   upcoming with registerUrl  -> Register
 //   past with postUrl          -> View post (the recap)

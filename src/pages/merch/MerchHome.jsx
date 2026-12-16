@@ -56,7 +56,7 @@ export default function MerchHome() {
       <section className="mx-auto max-w-7xl px-6 py-4 md:px-12 max-sm:px-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="flex items-center gap-3 bg-surface border-2 border-ink rounded-2xl shadow-brutal-sm p-4">
-            <div className="w-10 h-10 rounded-xl border-2 border-ink bg-accent-alt flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl border-2 border-ink bg-accent flex items-center justify-center shrink-0">
               <TruckIcon className="w-5 h-5 text-ink" />
             </div>
             <div>
@@ -66,7 +66,7 @@ export default function MerchHome() {
           </div>
 
           <div className="flex items-center gap-3 bg-surface border-2 border-ink rounded-2xl shadow-brutal-sm p-4">
-            <div className="w-10 h-10 rounded-xl border-2 border-ink bg-yellow flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl border-2 border-ink bg-accent-alt flex items-center justify-center shrink-0">
               <PackageIcon className="w-5 h-5 text-ink" />
             </div>
             <div>
@@ -76,8 +76,8 @@ export default function MerchHome() {
           </div>
 
           <div className="flex items-center gap-3 bg-surface border-2 border-ink rounded-2xl shadow-brutal-sm p-4">
-            <div className="w-10 h-10 rounded-xl border-2 border-ink bg-lavender flex items-center justify-center shrink-0">
-              <CheckCircleIcon className="w-5 h-5 text-ink" />
+            <div className="w-10 h-10 rounded-xl border-2 border-ink bg-pink flex items-center justify-center shrink-0">
+              <CheckCircleIcon className="w-5 h-5 text-surface" />
             </div>
             <div>
               <p className="font-display text-sm font-bold text-ink">Pan-India Shipping</p>
@@ -101,7 +101,7 @@ export default function MerchHome() {
               <Link
                 key={cat.id}
                 to={`/merch/products?category=${cat.slug}`}
-                className="rounded-full border-2 border-ink bg-surface px-5 py-2 font-body text-sm font-bold text-ink shadow-brutal-sm hover:bg-accent-alt/20"
+                className="rounded-full border-2 border-ink bg-surface px-5 py-2 font-body text-sm font-bold text-ink shadow-brutal-sm transition-all duration-200 hover:bg-accent-alt hover:-translate-x-px hover:-translate-y-px"
               >
                 {cat.name}
               </Link>
@@ -141,7 +141,7 @@ export default function MerchHome() {
           <div className="bg-primary border-2 border-ink rounded-2xl shadow-brutal-lg p-6 md:p-10">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
               <div>
-                <span className="inline-block rounded-full border-2 border-ink bg-yellow px-3 py-1 font-body text-xs font-bold uppercase tracking-wide text-ink mb-3">
+                <span className="inline-block rounded-full border-2 border-ink bg-accent px-3 py-1 font-body text-xs font-bold uppercase tracking-wide text-ink mb-3">
                   Best Value
                 </span>
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-background">
