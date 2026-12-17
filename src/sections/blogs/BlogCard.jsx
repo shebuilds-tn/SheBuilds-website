@@ -17,12 +17,12 @@ export function Avatar({ name }) {
   )
 }
 
-// Cover image if the post has one, otherwise the grid-pattern placeholder
-export function BlogMedia({ post, className = '' }) {
+// Cover image (uploaded or built-in, see blogsData.js), otherwise the grid-pattern placeholder
+export function BlogMedia({ post, className = '', loading = 'lazy' }) {
   return (
     <div className={`blogs__media ${className}`}>
       {post.image ? (
-        <img src={post.image} alt={post.imageAlt} loading="lazy" className="blogs__media-img" />
+        <img src={post.image} alt={post.imageAlt} loading={loading} className="blogs__media-img" />
       ) : (
         <span aria-hidden="true" className="blogs__media-pattern" />
       )}

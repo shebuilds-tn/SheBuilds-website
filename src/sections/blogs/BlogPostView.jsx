@@ -51,34 +51,38 @@ export default function BlogPostView({ slug }) {
 
   return (
     <div className="blogs blogs-page">
+      <span aria-hidden="true" className="blog-post__progress" />
       <article className="blog-post" aria-labelledby="blog-post-title">
         <Link to={BACK_TO_BLOGS} className="blogs__back">
           <span aria-hidden="true">←</span> Back to blogs
         </Link>
 
-        <BlogMedia post={post} className="blog-post__cover" />
+        <header className="blog-post__header">
+          <span className="blogs__tag blog-post__category">{post.category}</span>
+          <h1 id="blog-post-title" className="blog-post__title">
+            {post.title}
+          </h1>
+          <p className="blog-post__lead">{post.excerpt}</p>
 
-        <span className="blogs__tag blog-post__category">{post.category}</span>
-        <h1 id="blog-post-title" className="blog-post__title">
-          {post.title}
-        </h1>
+          <div className="blog-post__meta">
+            <Avatar name={post.author} />
+            <span className="blogs__author">
+              {post.authorLink ? (
+                <ExternalLink href={post.authorLink} className="blog-body__link">
+                  {post.author}
+                </ExternalLink>
+              ) : (
+                post.author
+              )}
+            </span>
+            <span aria-hidden="true">·</span>
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{post.readTime} read</span>
+          </div>
+        </header>
 
-        <div className="blog-post__meta">
-          <Avatar name={post.author} />
-          <span className="blogs__author">
-            {post.authorLink ? (
-              <ExternalLink href={post.authorLink} className="blog-body__link">
-                {post.author}
-              </ExternalLink>
-            ) : (
-              post.author
-            )}
-          </span>
-          <span aria-hidden="true">·</span>
-          <time dateTime={post.date}>{formatDate(post.date)}</time>
-          <span aria-hidden="true">·</span>
-          <span>{post.readTime} read</span>
-        </div>
+        <BlogMedia post={post} className="blog-post__cover" loading="eager" />
 
         <BlogBody blocks={post.blocks} />
 

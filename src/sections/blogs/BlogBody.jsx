@@ -12,8 +12,8 @@ export function ExternalLink({ href, children, className }) {
   )
 }
 
-// **bold**, *italic* and [text](url) -> React nodes. Never builds HTML strings, so raw HTML stays plain text.
-const INLINE_RE = /\*\*(.+?)\*\*|\*(?!\s)([^*]+?)\*|\[([^\]]+)\]\(([^)\s]+)\)/g
+// `code`, **bold**, *italic* and [text](url) -> React nodes. Never builds HTML strings, so raw HTML stays plain text.
+const INLINE_RE = /`([^`]+)`|\*\*(.+?)\*\*|\*(?!\s)([^*]+?)\*|\[([^\]]+)\]\(([^)\s]+)\)/g
 
 function renderInline(text, keyPrefix = 'i') {
   const nodes = []
@@ -23,14 +23,16 @@ function renderInline(text, keyPrefix = 'i') {
     if (m.index > last) nodes.push(text.slice(last, m.index))
     const key = `${keyPrefix}-${n++}`
     if (m[1] !== undefined) {
-      nodes.push(<strong key={key}>{renderInline(m[1], key)}</strong>)
+      nodes.push(<code key={key}>{m[1]}</code>)
     } else if (m[2] !== undefined) {
-      nodes.push(<em key={key}>{renderInline(m[2], key)}</em>)
+      nodes.push(<strong key={key}>{renderInline(m[2], key)}</strong>)
+    } else if (m[3] !== undefined) {
+      nodes.push(<em key={key}>{renderInline(m[3], key)}</em>)
     } else {
       nodes.push(
         <Fragment key={key}>
-          <ExternalLink href={m[4]} className="blog-body__link">
-            {m[3]}
+          <ExternalLink href={m[5]} className="blog-body__link">
+            {m[4]}
           </ExternalLink>
         </Fragment>,
       )
@@ -47,13 +49,16 @@ export default function BlogBody({ blocks }) {
       {blocks.map((block, i) => {
         if (block.type === 'h2') return <h2 key={i}>{renderInline(block.text, `b${i}`)}</h2>
         if (block.type === 'h3') return <h3 key={i}>{renderInline(block.text, `b${i}`)}</h3>
-        if (block.type === 'ul') {
+        if (block.type === 'hr') return <hr key={i} />
+        if (block.type === 'quote') return <blockquote key={i}>{renderInline(block.text, `b${i}`)}</blockquote>
+        if (block.type === 'ul' || block.type === 'ol') {
+          const List = block.type
           return (
-            <ul key={i}>
+            <List key={i}>
               {block.items.map((item, j) => (
                 <li key={j}>{renderInline(item, `b${i}-${j}`)}</li>
               ))}
-            </ul>
+            </List>
           )
         }
         return <p key={i}>{renderInline(block.text, `b${i}`)}</p>
