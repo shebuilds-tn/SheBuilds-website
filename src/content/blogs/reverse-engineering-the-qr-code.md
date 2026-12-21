@@ -4,6 +4,8 @@ author: pfgctrl07
 date: 2026-12-11
 category: Engineering
 excerpt: UPI QR codes survive torn stickers, rain, and chai spills on every roadside stall. The reason is a 1960s error-correction trick hiding in plain sight.
+cover: reverse-engineering-the-qr-code.webp
+coverAlt: A dog-eared white QR code card with a chai splash beside a steaming glass of chai on a rose pink grid
 ---
 Walk into any tea shop in Tamil Nadu and you will see one: a small laminated square taped next to the cash box, corners peeling, one edge often covered by a stapled receipt or a smear of something you'd rather not identify. You scan it anyway, and it works. That should not be possible. A barcode with a scratch on it fails. A QR code with a third of it missing still pays the chai-kadai owner in two seconds. This post is about why.
 

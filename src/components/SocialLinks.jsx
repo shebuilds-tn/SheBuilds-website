@@ -55,7 +55,7 @@ const SOCIAL_ICONS = {
 // 44px round button styling
 const linkBaseClass = [
   'grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-surface text-ink shadow-brutal-sm',
-  'transition hover:bg-accent-alt/20',
+  'transition-all duration-200 ease-out hover:bg-accent-alt hover:text-primary',
   'active:translate-x-0.5 active:translate-y-0.5 active:shadow-none',
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
   'motion-reduce:transition-none',

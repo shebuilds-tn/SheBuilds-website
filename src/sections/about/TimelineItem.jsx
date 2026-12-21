@@ -1,6 +1,6 @@
-// One milestone: card + dashed connector + diamond on the axis + year label.
+// One milestone: clickable card + dashed connector + diamond on the axis + year label.
 // `position` ("up" | "down") picks the side of the axis the card sits on (desktop).
-export default function TimelineItem({ data, isRevealed, position }) {
+export default function TimelineItem({ data, isRevealed, position, onSelect }) {
   const { year, title, description, color } = data
 
   return (
@@ -8,12 +8,20 @@ export default function TimelineItem({ data, isRevealed, position }) {
       className={`journey__item journey__item--${position}${isRevealed ? ' is-revealed' : ''}`}
       style={{ '--card-color': color }}
     >
-      <article className="journey__card">
-        <p className="journey__card-year">{year}<span className="journey__card-dash"> —</span></p>
-        <h3 className="journey__card-title">{title}</h3>
-        <p className="journey__card-text">{description}</p>
-       
-      </article>
+      <button
+        type="button"
+        className="journey__card"
+        onClick={(e) => onSelect(e.currentTarget)}
+        aria-haspopup="dialog"
+        aria-label={`${year} — ${title}. Click to view milestone popup`}
+      >
+        <span className="journey__card-year">
+          {year}
+          <span className="journey__card-dash"> —</span>
+        </span>
+        <span className="journey__card-title">{title}</span>
+        <span className="journey__card-text">{description}</span>
+      </button>
 
       <span className="journey__node" aria-hidden="true">
         <span className="journey__stem" />

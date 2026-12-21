@@ -2,14 +2,14 @@
 // Whenever a real image `url` is provided (e.g. uploaded via Admin), renders <img> directly.
 
 const SVG_FILL_BY_COLOR = {
-  maroon: { fill: 'var(--color-primary)', ink: 'var(--color-background)', badge: 'var(--color-accent)' },
-  'ink black': { fill: 'var(--color-ink)', ink: 'var(--color-background)', badge: 'var(--color-accent-alt)' },
-  black: { fill: 'var(--color-ink)', ink: 'var(--color-background)', badge: 'var(--color-accent-alt)' },
-  cream: { fill: 'var(--color-background)', ink: 'var(--color-primary)', badge: 'var(--color-accent)' },
-  white: { fill: 'var(--color-surface)', ink: 'var(--color-primary)', badge: 'var(--color-accent)' },
-  coral: { fill: 'var(--color-accent)', ink: 'var(--color-ink)', badge: 'var(--color-background)' },
-  teal: { fill: 'var(--color-accent-alt)', ink: 'var(--color-ink)', badge: 'var(--color-background)' },
-  yellow: { fill: 'var(--color-yellow)', ink: 'var(--color-ink)', badge: 'var(--color-primary)' },
+  maroon: { fill: 'var(--color-merch-maroon)', ink: 'var(--color-merch-cream)', badge: 'var(--color-merch-coral)' },
+  'ink black': { fill: 'var(--color-merch-ink)', ink: 'var(--color-merch-cream)', badge: 'var(--color-merch-teal)' },
+  black: { fill: 'var(--color-merch-ink)', ink: 'var(--color-merch-cream)', badge: 'var(--color-merch-teal)' },
+  cream: { fill: 'var(--color-merch-cream)', ink: 'var(--color-merch-maroon)', badge: 'var(--color-merch-coral)' },
+  white: { fill: 'var(--color-merch-white)', ink: 'var(--color-merch-maroon)', badge: 'var(--color-merch-coral)' },
+  coral: { fill: 'var(--color-merch-coral)', ink: 'var(--color-merch-ink)', badge: 'var(--color-merch-cream)' },
+  teal: { fill: 'var(--color-merch-teal)', ink: 'var(--color-merch-ink)', badge: 'var(--color-merch-cream)' },
+  yellow: { fill: 'var(--color-yellow)', ink: 'var(--color-merch-ink)', badge: 'var(--color-merch-maroon)' },
 }
 
 function getPalette(colorName = 'Maroon') {
@@ -34,7 +34,7 @@ export function MerchVisual({ image, productName = 'Merch', visualType = 'tee', 
       <img
         src={image.url}
         alt={image.alt || productName}
-        className={`w-full h-full object-contain bg-surface p-2 ${className}`}
+        className={`w-full h-full object-contain bg-merch-white p-2 ${className}`}
         loading="lazy"
       />
     )
@@ -46,7 +46,7 @@ export function MerchVisual({ image, productName = 'Merch', visualType = 'tee', 
 
   return (
     <div
-      className={`w-full h-full flex items-center justify-center bg-background p-3 select-none ${className}`}
+      className={`w-full h-full flex items-center justify-center bg-merch-cream p-3 select-none ${className}`}
       aria-label={image?.alt || `${productName} placeholder illustration`}
     >
       {resolvedType === 'hoodie' ? (
@@ -163,7 +163,7 @@ export function MerchVisual({ image, productName = 'Merch', visualType = 'tee', 
             width="40"
             height="58"
             rx="4"
-            fill="var(--color-surface)"
+            fill="var(--color-merch-white)"
             stroke="var(--color-ink)"
             strokeWidth="3"
           />
@@ -173,7 +173,7 @@ export function MerchVisual({ image, productName = 'Merch', visualType = 'tee', 
             textAnchor="middle"
             fontSize="10"
             fontWeight="700"
-            fill="var(--color-primary)"
+            fill="var(--color-merch-maroon)"
             fontFamily="var(--font-display)"
           >
             SB · TN
@@ -181,12 +181,12 @@ export function MerchVisual({ image, productName = 'Merch', visualType = 'tee', 
         </svg>
       ) : resolvedType === 'stickers' ? (
         <svg viewBox="0 0 160 160" className="w-4/5 h-4/5 max-w-48 max-h-48" aria-hidden="true">
-          <rect x="22" y="34" width="66" height="44" rx="22" fill="var(--color-accent)" stroke="var(--color-ink)" strokeWidth="4" />
+          <rect x="22" y="34" width="66" height="44" rx="22" fill="var(--color-merch-coral)" stroke="var(--color-ink)" strokeWidth="4" />
           <text x="55" y="61" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--color-ink)" fontFamily="var(--font-display)">BUILD</text>
-          <circle cx="110" cy="60" r="28" fill="var(--color-accent-alt)" stroke="var(--color-ink)" strokeWidth="4" />
+          <circle cx="110" cy="60" r="28" fill="var(--color-merch-teal)" stroke="var(--color-ink)" strokeWidth="4" />
           <text x="110" y="65" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--color-ink)" fontFamily="var(--font-display)">TN</text>
-          <rect x="36" y="88" width="90" height="44" rx="12" fill="var(--color-primary)" stroke="var(--color-ink)" strokeWidth="4" />
-          <text x="81" y="115" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--color-background)" fontFamily="var(--font-display)">SHEBUILDS</text>
+          <rect x="36" y="88" width="90" height="44" rx="12" fill="var(--color-merch-maroon)" stroke="var(--color-ink)" strokeWidth="4" />
+          <text x="81" y="115" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--color-merch-cream)" fontFamily="var(--font-display)">SHEBUILDS</text>
         </svg>
       ) : (
         <svg viewBox="0 0 160 160" className="w-4/5 h-4/5 max-w-48 max-h-48" aria-hidden="true">

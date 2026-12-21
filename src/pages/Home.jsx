@@ -5,6 +5,7 @@ import About from './About.jsx'
 import { sections, scrollToSection } from '../siteSections.js'
 import JoinUs from './JoinUs.jsx'
 import Events from '../sections/events/Events.jsx'
+import CommunityVoices from '../sections/voices/CommunityVoices.jsx'
 import Blogs from '../sections/blogs/Blogs.jsx'
 import MerchSection from '../sections/merch/MerchSection.jsx'
 import usePageTitle from '../components/usePageTitle.js'
@@ -33,6 +34,7 @@ function Home() {
       <PageSection id="events">
         <Events />
       </PageSection>
+      <CommunityVoices />
       <PageSection id="blogs">
         <Blogs />
       </PageSection>

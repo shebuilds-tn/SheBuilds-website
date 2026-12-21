@@ -1,10 +1,12 @@
 /* Stats strip under the About intro paragraphs (inside .about__text, so it shares their left edge). */
 
 .stats {
-  /* Full-strength palette colours, same as the Journey and Join Us cards */
-  --stats-coral: #fa7b6b;
-  --stats-teal: #4fc4c0;
-  --stats-yellow: #f2bf5a;
+  /* Pink base paired with light green, warm orange, sunny yellow & sky blue */
+  --stats-green: var(--color-forest);
+  --stats-orange: var(--color-burnt-orange);
+  --stats-brown: var(--color-brown);
+  --stats-sky: var(--color-sky);
+  --stats-plum: var(--color-plum);
 
   max-width: 760px;
   margin: 1.75rem 0 1.5rem;
@@ -13,7 +15,8 @@
 .stats__list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch; /* equal heights even though the third block has a note */
+  align-items: stretch;
+  /* equal heights even though the third block has a note */
   gap: 1rem;
   margin: 0;
   padding: 0;
@@ -24,7 +27,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  container-type: inline-size; /* lets the number cap itself to the block width */
+  container-type: inline-size;
+  /* lets the number cap itself to the block width */
   padding: 1.1rem 1.4rem;
   border: 2px solid var(--color-ink);
   border-radius: var(--radius-md);
@@ -32,9 +36,33 @@
   color: var(--color-ink);
 }
 
-.stats__block--coral { background: var(--stats-coral); }
-.stats__block--teal { background: var(--stats-teal); }
-.stats__block--yellow { background: var(--stats-yellow); }
+.stats__block--green {
+  background: var(--stats-green);
+}
+
+.stats__block--orange {
+  background: var(--stats-orange);
+}
+
+.stats__block--brown {
+  background: var(--stats-brown);
+}
+
+.stats__block--plum {
+  background: var(--stats-plum);
+}
+
+.stats__block--sky {
+  background: var(--stats-sky);
+}
+
+.stats__block--teal {
+  background: var(--stats-teal);
+}
+
+.stats__block--yellow {
+  background: var(--stats-yellow);
+}
 
 .stats__number {
   font-family: var(--font-display);
@@ -58,7 +86,7 @@
 .stats__label {
   font-family: var(--font-body);
   font-size: 0.95rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.3;
 }
 
@@ -88,6 +116,14 @@
 
   .stats__block {
     padding: 1rem 1.2rem;
+  }
+}
+
+/* Narrow desktop (1024px–1199px): 2 columns inside the right-hand slot so cards stay roomy;
+   1200px+ returns to the 3x2 grid. */
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+  .about__aside>.stats .stats__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

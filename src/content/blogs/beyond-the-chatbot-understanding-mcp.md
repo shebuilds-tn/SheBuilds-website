@@ -6,6 +6,8 @@ category: AI & Data
 excerpt: "AI can answer questions, but what changes when it can use external tools? Explore AI with and without MCP through a practical GitHub example."
 authorLink: https://www.linkedin.com/in/shajani-kathiravan/
 readTime: 7 min
+cover: beyond-the-chatbot-understanding-mcp.webp
+coverAlt: A white chat bubble with a pink AI star wired to code, database, and folder cards on a pink grid
 ---
 
 # Beyond the Chatbot: What Changes When AI Gets Connected?

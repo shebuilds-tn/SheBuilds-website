@@ -5,6 +5,8 @@ date: 2026-12-15
 category: Engineering
 excerpt: SOLID is usually taught as rules. Here, design principles are bets on what will change, backed by connascence, deep modules, contracts and unknown outcomes.
 authorLink: https://github.com/preethz2567
+cover: design-principles-are-bets.webp
+coverAlt: A modular puzzle block and pink die wired to lock, timer, and checkmark outcome cards on a pink grid
 ---
 Every design principle you were taught is a bet. Nobody mentions that part.
 
