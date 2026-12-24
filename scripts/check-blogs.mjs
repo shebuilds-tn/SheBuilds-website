@@ -11,6 +11,7 @@ import { parsePost } from '../src/sections/blogs/blogSchema.js'
 
 const DIR = resolve(process.argv[2] || 'src/content/blogs')
 const IMAGES_DIR = join(DIR, 'images')
+const PRESETS_DIR = join(DIR, 'covers')
 const IMAGE_RE = /\.(jpe?g|png|webp|avif)$/i
 const WARN_KB = 300
 const MAX_KB = 1024
@@ -37,11 +38,16 @@ for (const file of imageFiles) {
   else if (kb > WARN_KB) warnings.push(`${label}: ${kb} KB; please keep covers under ${WARN_KB} KB (about 1200 px wide)`)
 }
 
+// Built-in covers: "preset-pencil.svg" -> "preset-pencil"
+const presetNames = existsSync(PRESETS_DIR)
+  ? readdirSync(PRESETS_DIR).filter((f) => f.endsWith('.svg')).map((f) => f.slice(0, -4))
+  : []
+
 // ---- Posts ----
 const postFiles = readdirSync(DIR).filter((f) => f.endsWith('.md') && !f.startsWith('_'))
 let placeholders = 0
 for (const file of postFiles) {
-  const result = parsePost(file, readFileSync(join(DIR, file), 'utf8'), { coverNames })
+  const result = parsePost(file, readFileSync(join(DIR, file), 'utf8'), { coverNames, presetNames })
   errors.push(...result.errors)
   warnings.push(...result.warnings)
   if (result.post?.placeholder) placeholders += 1

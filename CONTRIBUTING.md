@@ -80,6 +80,7 @@ excerpt: One or two sentences that make people want to read your story (up to 18
 # Optional fields: remove the "# " at the start of a line to use it.
 # authorLink: https://www.linkedin.com/in/your-profile
 # readTime: 6 min
+# For cover, use your image's file name, or a built-in cover like preset-plant (see CONTRIBUTING.md).
 # cover: your-title.jpg
 # coverAlt: A short description of the cover image
 ---
@@ -95,24 +96,43 @@ Write your story here, in plain paragraphs with an empty line between them.
 | `excerpt` | Required | One or two sentences shown on the card, up to 180 characters. |
 | `authorLink` | Optional | A full `https://` link to your profile. |
 | `readTime` | Optional | Like `6 min`. Leave it out and it's worked out for you (200 words a minute). |
-| `cover` | Optional | The exact file name of an image in `src/content/blogs/images/`, for example `my-first-hackathon.jpg`. |
-| `coverAlt` | Optional | Describes the cover for people using screen readers, up to 120 characters. |
+| `cover` | Optional | The exact file name of an image in `src/content/blogs/images/` (for example `my-first-hackathon.jpg`), or the name of a built-in cover (for example `preset-pencil`). |
+| `coverAlt` | Optional | Describes your own cover image for people using screen readers, up to 120 characters. Not needed for a built-in cover. |
 
 One `key: value` per line, each value on one line. Lines starting with `#` are ignored, so the
 optional fields can stay commented out. Unknown fields are rejected, so a typo like
-`catagory` fails the check. Don't add `placeholder`: it marks a sample post, which never appears on the live site.
+`catagory` fails the check. Wrong capitals (`authorlink`) only warn. Don't add `placeholder`: it marks a sample post, which never appears on the live site.
 
 **Writing your story:** paragraphs separated by an empty line; `## Heading` and
-`### Smaller heading`; lists with `- ` at the start of each line; `**bold**`, `*italic*` and
-`[link text](https://example.com)`. Images inside the story, code blocks and HTML aren't
-supported yet. The story must be 80 to 3000 words.
+`### Smaller heading`; lists with `- ` or `* ` (or `1. ` for numbers) at the start of each line;
+`> ` for a quote that stands out; a line with only `---` for a divider; `**bold**`, `*italic*`,
+`` `code` `` and `[link text](https://example.com)`. The story must be 80 to 3000 words.
+
+Long stories are easier to read in short paragraphs, with a `## Heading` every few of them.
+
+**Not supported on the site yet:** images inside the story, tables, code blocks and HTML.
+GitHub's preview shows all four, but the site shows them as plain text, so don't trust the
+preview for these. The check warns about each one. Use a list in place of a table.
 
 ### Cover image (optional)
 
-A `.jpg`, `.png` or `.webp` file in `src/content/blogs/images/`, about 1200 pixels wide and
-under 300 KB (files over 1 MB fail the check). Set `cover` to its exact file name and add
-`coverAlt`. Only use pictures you made or have the right to share. No cover? The post gets the
-default pattern header.
+**Your own image:** a `.jpg`, `.png` or `.webp` file in `src/content/blogs/images/`, about 1200
+by 400 pixels and under 300 KB (files over 1 MB fail the check). Set `cover` to its exact file
+name and add `coverAlt`. Only use pictures you made or have the right to share.
+
+**A built-in cover:** set `cover` to one of these names. No cover at all? The post gets the
+built-in cover for its category.
+
+| Name | Default for | Preview |
+|---|---|---|
+| `preset-laptop` | Engineering | <img src="src/content/blogs/covers/preset-laptop.svg" width="300" alt=""> |
+| `preset-chart` | AI & Data | <img src="src/content/blogs/covers/preset-chart.svg" width="300" alt=""> |
+| `preset-pencil` | Design | <img src="src/content/blogs/covers/preset-pencil.svg" width="300" alt=""> |
+| `preset-podium` | Marketing & Business | <img src="src/content/blogs/covers/preset-podium.svg" width="300" alt=""> |
+| `preset-plant` | Career Growth | <img src="src/content/blogs/covers/preset-plant.svg" width="300" alt=""> |
+| `preset-coffee` | Work-Life Balance | <img src="src/content/blogs/covers/preset-coffee.svg" width="300" alt=""> |
+| `preset-shebuilds` | Community Stories | <img src="src/content/blogs/covers/preset-shebuilds.svg" width="300" alt=""> |
+| `preset-books` | (choose it yourself) | <img src="src/content/blogs/covers/preset-books.svg" width="300" alt=""> |
 
 ### The terminal way
 

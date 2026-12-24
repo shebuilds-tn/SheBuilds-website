@@ -1,5 +1,5 @@
 // Posts live in src/content/blogs/*.md. To add a blog, copy _TEMPLATE.md (see CONTRIBUTING.md). 'all' is a reserved slug.
-import { CATEGORIES, parsePost } from './blogSchema.js'
+import { CATEGORIES, CATEGORY_COVERS, DEFAULT_COVER, parsePost } from './blogSchema.js'
 
 export { CATEGORIES }
 
@@ -20,6 +20,9 @@ const files = import.meta.glob(['/src/content/blogs/*.md', '!/src/content/blogs/
 // file name -> bundled URL
 const coverFiles = import.meta.glob('/src/content/blogs/images/*.{jpg,jpeg,png,webp,avif}', { eager: true, import: 'default' })
 const COVERS = Object.fromEntries(Object.entries(coverFiles).map(([path, url]) => [path.split('/').pop(), url]))
+// built-in cover name ("preset-pencil") -> bundled URL
+const presetFiles = import.meta.glob('/src/content/blogs/covers/*.svg', { eager: true, import: 'default' })
+const PRESETS = Object.fromEntries(Object.entries(presetFiles).map(([path, url]) => [path.split('/').pop().slice(0, -4), url]))
 
 const devWarn = (msg) => {
   if (import.meta.env.DEV) console.warn(`[blogs] ${msg}`)
@@ -33,7 +36,10 @@ export function sortNewest(posts) {
 function loadPosts() {
   const posts = []
   for (const [path, raw] of Object.entries(files)) {
-    const { post, errors, warnings } = parsePost(path.split('/').pop(), raw, { coverNames: Object.keys(COVERS) })
+    const { post, errors, warnings } = parsePost(path.split('/').pop(), raw, {
+      coverNames: Object.keys(COVERS),
+      presetNames: Object.keys(PRESETS),
+    })
     errors.forEach((msg) => devWarn(`skipped: ${msg}`))
     warnings.forEach(devWarn)
     if (!post) continue
@@ -42,8 +48,9 @@ function loadPosts() {
     posts.push({
       ...post,
       id: post.slug,
-      image: post.cover ? (COVERS[post.cover] ?? null) : null,
-      imageAlt: post.coverAlt ?? '',
+      // Uploaded cover, else the chosen built-in one, else the category's built-in one. Built-ins are decorative (alt "").
+      image: COVERS[post.cover] ?? PRESETS[post.cover] ?? PRESETS[CATEGORY_COVERS[post.category]] ?? PRESETS[DEFAULT_COVER] ?? null,
+      imageAlt: COVERS[post.cover] ? (post.coverAlt ?? '') : '',
     })
   }
 

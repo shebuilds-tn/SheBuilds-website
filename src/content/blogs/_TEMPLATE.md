@@ -7,6 +7,7 @@ excerpt: One or two sentences that make people want to read your story (up to 18
 # Optional fields: remove the "# " at the start of a line to use it.
 # authorLink: https://www.linkedin.com/in/your-profile
 # readTime: 6 min
+# For cover, use your image's file name, or a built-in cover like preset-plant (see CONTRIBUTING.md).
 # cover: your-title.jpg
 # coverAlt: A short description of the cover image
 ---
@@ -21,5 +22,14 @@ Start a line with "## " for a heading, or "### " for a smaller one.
 - Start a line with "- " to make a list
 - Each line becomes one item
 - Keep items short
+
+1. Start a line with "1. " for a numbered list
+2. Then "2. " and so on
+
+> Start a line with "> " for a quote that stands out.
+
+A line with only "---" draws a divider. Wrap a word in backticks for `code`.
+
+Images inside the story, tables, code blocks and HTML do not show on the site yet, even though GitHub's preview shows them.
 
 Your story needs at least 80 words. Category must be one of: Engineering, AI & Data, Design, Marketing & Business, Career Growth, Work-Life Balance, Community Stories.
