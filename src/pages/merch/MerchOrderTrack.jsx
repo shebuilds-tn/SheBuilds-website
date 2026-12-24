@@ -276,14 +276,16 @@ export default function MerchOrderTrack() {
               GST Invoice: {order.gst_invoice.invoice_number}
             </p>
           )}
-          <button
-            type="button"
-            onClick={() => downloadInvoicePdf(order)}
-            className={`${PILL_PRIMARY} mt-3 w-full text-sm py-2`}
-          >
-            <FileTextIcon className="w-4 h-4" />
-            Download Invoice
-          </button>
+          {order.payment_status === 'PAID' && (
+            <button
+              type="button"
+              onClick={() => downloadInvoicePdf(order)}
+              className={`${PILL_PRIMARY} mt-3 w-full text-sm py-2`}
+            >
+              <FileTextIcon className="w-4 h-4" />
+              Download Invoice
+            </button>
+          )}
         </div>
       </div>
 

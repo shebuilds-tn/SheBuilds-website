@@ -148,14 +148,16 @@ export default function MerchOrderConfirmation() {
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3">
-        <button
-          type="button"
-          onClick={() => downloadInvoicePdf(order)}
-          className={`flex-1 ${PILL_PRIMARY}`}
-        >
-          <FileTextIcon className="w-4 h-4" />
-          Download Invoice
-        </button>
+        {order.payment_status === 'PAID' && (
+          <button
+            type="button"
+            onClick={() => downloadInvoicePdf(order)}
+            className={`flex-1 ${PILL_PRIMARY}`}
+          >
+            <FileTextIcon className="w-4 h-4" />
+            Download Invoice
+          </button>
+        )}
         <Link to={`/merch/order/${order.id}`} className={`flex-1 ${PILL_INK}`}>
           Track Your Order <span aria-hidden="true">→</span>
         </Link>
